@@ -595,7 +595,7 @@ export default function Home() {
                     💰 Por R$ 9,90, tenho acesso completo?
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    <strong>Sim!</strong> Você tem acesso a <strong>todas as funcionalidades</strong> do app, incluindo treinos para alunos com patologias. Essa função é uma <strong>exclusividade do Gymnamic</strong>.
+                    <strong>Sim!</strong> Por R$ 9,90/mês (assinando o plano anual), você tem acesso a <strong>todas as funcionalidades</strong> do app, incluindo treinos para alunos com patologias. Essa função é uma <strong>exclusividade do Gymnamic</strong>.
                   </p>
                 </div>
                 <div className="bg-background rounded-lg p-4">

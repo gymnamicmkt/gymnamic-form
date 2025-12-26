@@ -87,3 +87,6 @@
 - [x] Atualizar micro-texto Q8: "💡 Ciência organiza. IA genérica comete falhas constantes."
 - [x] Identificar e corrigir todos os erros de formatação com ** (negrito quebrado)
 - [x] Testar formulário completo sem erros visuais
+
+## Atualização FAQ - Especificação Plano Anual
+- [x] Atualizar resposta "Por R$ 9,90, tenho acesso completo?" para especificar que é valor mensal do plano anual
