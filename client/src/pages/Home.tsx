@@ -120,7 +120,7 @@ export default function Home() {
     setCurrentAnswer(value);
   };
 
-  const handleSingleChoice = (option: string) => {
+  const handleSingleChoice = async (option: string) => {
     setCurrentAnswer(option);
     setShowMicroCopy(false);
 
@@ -130,11 +130,119 @@ export default function Home() {
         (mc) => mc.condition === '*' || mc.condition === option
       );
       if (microCopy) {
+        // Mostrar micro-copy
         setTimeout(() => {
           setMicroCopyData({ icon: microCopy.icon, text: microCopy.text });
           setShowMicroCopy(true);
         }, 300);
+
+        // Avançar automaticamente após 2 segundos
+        setTimeout(async () => {
+          // Salvar resposta e avançar
+          const fieldMap: Record<QuestionId, keyof FormData> = {
+            q1: 'name',
+            q2: 'trainingFrequency',
+            q3a: 'mainObstacle',
+            q3b: 'satisfaction',
+            q3c: 'currentMethod',
+            q3d: 'mainProblem',
+            q4: 'usedAppBefore',
+            q5a: 'whyStoppedApp',
+            q6: 'mainGoal',
+            q7: 'topPriority',
+            q8: 'awareness',
+            q9: 'attractions',
+            q10: 'email',
+            q11: 'whatsapp',
+            testimonials: 'name',
+            final: 'name',
+          };
+
+          const field = fieldMap[currentQuestionId];
+          let updatedFormData = formData;
+          if (field) {
+            updatedFormData = { ...formData, [field]: option };
+            setFormData(updatedFormData);
+          }
+
+          // Navigate to next question
+          if (currentQuestion.nextQuestion) {
+            const nextId = currentQuestion.nextQuestion(option);
+            setCurrentQuestionId(nextId);
+            setQuestionHistory((prev) => [...prev, nextId]);
+          }
+        }, 2300); // 300ms delay inicial + 2000ms de exibição
+      } else {
+        // Sem micro-copy, avançar imediatamente
+        setTimeout(async () => {
+          const fieldMap: Record<QuestionId, keyof FormData> = {
+            q1: 'name',
+            q2: 'trainingFrequency',
+            q3a: 'mainObstacle',
+            q3b: 'satisfaction',
+            q3c: 'currentMethod',
+            q3d: 'mainProblem',
+            q4: 'usedAppBefore',
+            q5a: 'whyStoppedApp',
+            q6: 'mainGoal',
+            q7: 'topPriority',
+            q8: 'awareness',
+            q9: 'attractions',
+            q10: 'email',
+            q11: 'whatsapp',
+            testimonials: 'name',
+            final: 'name',
+          };
+
+          const field = fieldMap[currentQuestionId];
+          let updatedFormData = formData;
+          if (field) {
+            updatedFormData = { ...formData, [field]: option };
+            setFormData(updatedFormData);
+          }
+
+          if (currentQuestion.nextQuestion) {
+            const nextId = currentQuestion.nextQuestion(option);
+            setCurrentQuestionId(nextId);
+            setQuestionHistory((prev) => [...prev, nextId]);
+          }
+        }, 500);
       }
+    } else {
+      // Sem micro-copies definidos, avançar imediatamente
+      setTimeout(async () => {
+        const fieldMap: Record<QuestionId, keyof FormData> = {
+          q1: 'name',
+          q2: 'trainingFrequency',
+          q3a: 'mainObstacle',
+          q3b: 'satisfaction',
+          q3c: 'currentMethod',
+          q3d: 'mainProblem',
+          q4: 'usedAppBefore',
+          q5a: 'whyStoppedApp',
+          q6: 'mainGoal',
+          q7: 'topPriority',
+          q8: 'awareness',
+          q9: 'attractions',
+          q10: 'email',
+          q11: 'whatsapp',
+          testimonials: 'name',
+          final: 'name',
+        };
+
+        const field = fieldMap[currentQuestionId];
+        let updatedFormData = formData;
+        if (field) {
+          updatedFormData = { ...formData, [field]: option };
+          setFormData(updatedFormData);
+        }
+
+        if (currentQuestion.nextQuestion) {
+          const nextId = currentQuestion.nextQuestion(option);
+          setCurrentQuestionId(nextId);
+          setQuestionHistory((prev) => [...prev, nextId]);
+        }
+      }, 500);
     }
   };
 
@@ -401,8 +509,14 @@ export default function Home() {
               transition={{ delay: 0.6 }}
               className="text-center mb-6"
             >
-              <p className="text-lg text-foreground/90 leading-relaxed">
-                Por ter respondido este diagnóstico, liberamos para você acesso ao Gymnamic com um <strong>valor especial</strong>.
+              <p className="text-lg text-foreground/90 leading-relaxed mb-4">
+                Com base nas suas respostas, fica claro: <strong>você não precisa tentar mais — precisa treinar certo.</strong>
+              </p>
+              <p className="text-base text-foreground/80 leading-relaxed">
+                Você pode aplicar esse tipo de treino agora.
+              </p>
+              <p className="text-base text-foreground/80 leading-relaxed">
+                Liberamos o acesso ao Gymnamic por um valor simbólico, muito abaixo do que esse tipo de planejamento custa fora de um app.
               </p>
             </motion.div>
 
@@ -485,6 +599,22 @@ export default function Home() {
                   </p>
                   <p className="text-sm text-muted-foreground">
                     <strong>Sim!</strong> Você tem acesso a <strong>todas as funcionalidades</strong> do app, incluindo treinos para alunos com patologias. Essa função é uma <strong>exclusividade do Gymnamic</strong>.
+                  </p>
+                </div>
+                <div className="bg-background rounded-lg p-4">
+                  <p className="font-semibold text-foreground mb-2">
+                    ❌ Posso cancelar quando quiser?
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    <strong>Sim.</strong> O cancelamento pode ser feito a qualquer momento, sem multa ou burocracia.
+                  </p>
+                </div>
+                <div className="bg-background rounded-lg p-4">
+                  <p className="font-semibold text-foreground mb-2">
+                    🎥 O Gymnamic tem vídeos dos exercícios?
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    <strong>Sim.</strong> Todos os treinos contam com vídeos claros de execução para treinar com segurança.
                   </p>
                 </div>
               </div>
@@ -618,16 +748,18 @@ export default function Home() {
                       )}
                     </AnimatePresence>
 
-                    {/* Continue Button */}
-                    <Button
-                      onClick={handleNext}
-                      disabled={!canProceed() || saveLeadMutation.isPending}
-                      size="lg"
-                      className="w-full mt-6 h-14 text-lg bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {saveLeadMutation.isPending ? 'Salvando...' : 'Continuar'}
-                      {!saveLeadMutation.isPending && <ArrowRight className="ml-2 w-5 h-5" />}
-                    </Button>
+                    {/* Continue Button - Apenas para campos de texto, email e múltipla escolha */}
+                    {(currentQuestion.type === 'text' || currentQuestion.type === 'email' || currentQuestion.type === 'multiple') && (
+                      <Button
+                        onClick={handleNext}
+                        disabled={!canProceed() || saveLeadMutation.isPending}
+                        size="lg"
+                        className="w-full mt-6 h-14 text-lg bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {saveLeadMutation.isPending ? 'Salvando...' : 'Continuar'}
+                        {!saveLeadMutation.isPending && <ArrowRight className="ml-2 w-5 h-5" />}
+                      </Button>
+                    )}
                   </motion.div>
                 </AnimatePresence>
               </div>

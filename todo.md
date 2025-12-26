@@ -51,3 +51,11 @@
 ## Correção Final - Validação de Email (Abordagem Simplificada)
 - [x] Substituir .or() por validação regex única e permissiva
 - [x] Testar salvamento com diferentes formatos de email
+
+## Ajustes Críticos de UX e Conversão
+- [x] Remover botão "Continuar" completamente
+- [x] Implementar avanço automático após micro-texto (1,5-2s)
+- [x] Atualizar frase antes da oferta (remover "por ter respondido")
+- [x] Atualizar CTAs da oferta final
+- [x] Adicionar bloco de FAQ obrigatório com 2 perguntas
+- [x] Testar fluxo completo sem cliques desnecessários
