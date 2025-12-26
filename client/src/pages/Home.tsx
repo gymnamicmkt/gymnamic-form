@@ -7,6 +7,7 @@ import { MicroCopy } from '@/components/MicroCopy';
 import { OptionButton } from '@/components/OptionButton';
 import { ExitIntentPopup } from '@/components/ExitIntentPopup';
 import { questions } from '@/data/questions';
+import { getOutcome } from '@/data/outcomes';
 import { FormData, QuestionId } from '@/types/form';
 import { ArrowRight, Sparkles, Smartphone, MessageCircle } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
@@ -326,15 +327,18 @@ export default function Home() {
   }
 
   if (currentQuestionId === 'final') {
+    const outcome = getOutcome(formData);
+    
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl w-full"
+          className="max-w-3xl w-full"
         >
           <div className="bg-card rounded-2xl shadow-2xl p-8 md:p-12 border border-border">
+            {/* Cabeçalho com nome do treino */}
             <div className="text-center mb-8">
               <motion.div
                 initial={{ scale: 0 }}
@@ -344,47 +348,69 @@ export default function Home() {
               >
                 <Sparkles className="w-12 h-12 text-white" />
               </motion.div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-4">
-                Pronto, {formData.name}! Aqui está o que você precisa:
+              <h1 className="text-3xl md:text-4xl font-bold mb-2">
+                {outcome.trainingName}
               </h1>
+              <p className="text-muted-foreground">Seu diagnóstico personalizado</p>
             </div>
 
-            <div className="space-y-4 mb-8">
+            {/* Texto de encantamento */}
+            <div className="space-y-6 mb-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="prose prose-lg max-w-none"
+              >
+                <div className="text-foreground/90 leading-relaxed whitespace-pre-line">
+                  {outcome.enchantment.replace('{name}', formData.name || 'Você')}
+                </div>
+              </motion.div>
+
+              {/* Diagnóstico */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="bg-accent/5 rounded-xl p-6 border-l-4 border-[#FF6B35]"
+              >
+                <h3 className="font-bold text-lg mb-3">🔍 O que está travando seu treino</h3>
+                <div className="text-foreground/80 leading-relaxed whitespace-pre-line">
+                  {outcome.diagnosis}
+                </div>
+              </motion.div>
+
+              {/* Solução */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="bg-gradient-to-r from-[#FF6B35]/10 to-[#FFB84D]/10 rounded-xl p-6 border border-[#FF6B35]/30"
+              >
+                <h3 className="font-bold text-lg mb-3">✨ Como o Gymnamic resolve isso</h3>
+                <div className="text-foreground/90 leading-relaxed whitespace-pre-line">
+                  {outcome.solution}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bônus por responder */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="text-center mb-6"
+            >
               <p className="text-lg text-foreground/90 leading-relaxed">
-                Com base nas suas respostas, o <strong>Gymnamic</strong> é exatamente o que você precisa pra treinar com:
+                Por ter respondido este diagnóstico, liberamos para você acesso ao Gymnamic com um <strong>valor especial</strong>.
               </p>
-              
-              <div className="space-y-3">
-                {[
-                  { icon: '🔬', text: 'Método científico (periodização real, não treino genérico)' },
-                  { icon: '⚡', text: 'Flexibilidade total (troca exercícios quando a máquina está ocupada)' },
-                  { icon: '📈', text: 'Progressão visível (teste de carga + acompanhamento automático)' },
-                  { icon: '🎯', text: 'Sistema de hábito (feito pra você não desistir)' },
-                ].map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + i * 0.1 }}
-                    className="flex items-start gap-3 p-3 bg-accent/5 rounded-lg"
-                  >
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
-                    <p className="text-foreground font-medium">{item.text}</p>
-                  </motion.div>
-                ))}
-              </div>
-
-              <p className="text-center text-lg font-semibold mt-6">
-                Milhares de pessoas já estão treinando melhor.<br />
-                <span className="text-accent">Você pode ser a próxima.</span>
-              </p>
-            </div>
+            </motion.div>
 
             {/* Oferta Apelativa com Countdown */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.7 }}
               className="bg-gradient-to-r from-[#FF6B35]/10 to-[#FFB84D]/10 rounded-xl p-6 mb-6 border-2 border-[#FF6B35]/30"
             >
               <div className="text-center">
@@ -427,7 +453,7 @@ export default function Home() {
                 className="w-full text-lg h-14 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
-                Assinar agora por R$ 9,90/mês
+                {outcome.cta}
               </Button>
 
               <Button
@@ -623,7 +649,9 @@ export default function Home() {
                   em 60 segundos
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground">
-                  Responda 11 perguntas rápidas e descubra como treinar com método, flexibilidade e resultados consistentes — mesmo com a academia lotada.
+                  Se você chegou aqui, é porque sabe que seus treinos precisam evoluir.<br />
+                  A maneira de obter resultados reais e rápidos é com o planejamento de treinos científicos.<br />
+                  <strong>Quer apostar?</strong>
                 </p>
               </div>
 

@@ -29,3 +29,10 @@
 - [x] Popup de exit-intent (intenção de saída)
 - [x] Contador dinâmico de "vagas restantes"
 - [x] Seção FAQ com pergunta sobre acesso completo por R$ 9,90
+
+## Ajustes Finos de Conversão (+55% taxa de assinatura)
+- [x] Substituir subtítulo do formulário pelo novo texto
+- [x] Criar 4 desfechos personalizados baseados nas respostas
+- [x] Definir nomes de treinos científicos impactantes (1 palavra)
+- [x] Implementar lógica de roteamento para desfecho correto
+- [x] Testar todos os 4 caminhos possíveis
