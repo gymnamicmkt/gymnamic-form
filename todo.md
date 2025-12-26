@@ -47,3 +47,7 @@
 ## Correção de Bug - Validação de Email
 - [x] Corrigir schema Zod de validação de email no backend
 - [x] Testar salvamento de leads com emails válidos
+
+## Correção Final - Validação de Email (Abordagem Simplificada)
+- [x] Substituir .or() por validação regex única e permissiva
+- [x] Testar salvamento com diferentes formatos de email
