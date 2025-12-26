@@ -237,43 +237,15 @@ export default function Home() {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/10 via-background to-[#6B2D5C]/10" />
         
-        <div className="container relative py-12 md:py-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left: Hero Content */}
+        <div className="container relative py-8 md:py-12 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            
+            {/* Mobile: Form First / Desktop: Form Right */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-            >
-              <div className="mb-6">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-                  Descubra seu plano de treino{' '}
-                  <span className="bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] bg-clip-text text-transparent">
-                    científico
-                  </span>{' '}
-                  em 60 segundos
-                </h1>
-                <p className="text-lg md:text-xl text-muted-foreground">
-                  Responda 11 perguntas rápidas e descubra como treinar com método, flexibilidade e resultados consistentes — mesmo com a academia lotada.
-                </p>
-              </div>
-
-              {/* Hero Image */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="/images/gymnamic-hero-bg.png"
-                  alt="Gymnamic - Treino Científico"
-                  className="w-full h-auto"
-                />
-              </div>
-            </motion.div>
-
-            {/* Right: Form Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:sticky lg:top-8"
+              className="order-1 lg:order-2"
             >
               <div className="bg-card rounded-2xl shadow-2xl p-6 md:p-8 border border-border">
                 {/* Progress */}
@@ -355,9 +327,6 @@ export default function Home() {
                             index={index}
                           />
                         ))}
-                        <p className="text-sm text-muted-foreground text-center mt-4">
-                          Selecione todas que se aplicam
-                        </p>
                       </div>
                     )}
 
@@ -368,22 +337,51 @@ export default function Home() {
                       )}
                     </AnimatePresence>
 
-                    {/* Next Button */}
-                    <div className="mt-8">
-                      <Button
-                        size="lg"
-                        onClick={handleNext}
-                        disabled={!canProceed()}
-                        className="w-full h-14 text-lg font-semibold bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        Continuar
-                        <ArrowRight className="w-5 h-5 ml-2" />
-                      </Button>
-                    </div>
+                    {/* Continue Button */}
+                    <Button
+                      onClick={handleNext}
+                      disabled={!canProceed()}
+                      size="lg"
+                      className="w-full mt-6 h-14 text-lg bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      Continuar
+                      <ArrowRight className="ml-2 w-5 h-5" />
+                    </Button>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </motion.div>
+
+            {/* Mobile: Hidden / Desktop: Hero Left */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="hidden lg:block order-2 lg:order-1"
+            >
+              <div className="mb-6">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                  Descubra seu plano de treino{' '}
+                  <span className="bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] bg-clip-text text-transparent">
+                    científico
+                  </span>{' '}
+                  em 60 segundos
+                </h1>
+                <p className="text-lg md:text-xl text-muted-foreground">
+                  Responda 11 perguntas rápidas e descubra como treinar com método, flexibilidade e resultados consistentes — mesmo com a academia lotada.
+                </p>
+              </div>
+
+              {/* Hero Image */}
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src="/images/gymnamic-hero-bg.png"
+                  alt="Gymnamic - Treino Científico"
+                  className="w-full h-auto"
+                />
+              </div>
+            </motion.div>
+
           </div>
         </div>
       </div>
