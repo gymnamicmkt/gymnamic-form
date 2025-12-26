@@ -59,3 +59,9 @@
 - [x] Atualizar CTAs da oferta final
 - [x] Adicionar bloco de FAQ obrigatório com 2 perguntas
 - [x] Testar fluxo completo sem cliques desnecessários
+
+## Micro-textos em Tela Cheia (Transição)
+- [x] Criar tela de transição com micro-texto centralizado em tela cheia
+- [x] Ocultar pergunta atual durante exibição do micro-texto
+- [x] Animar entrada e saída do micro-texto (fade-in/fade-out)
+- [x] Testar fluxo completo com transições imersivas

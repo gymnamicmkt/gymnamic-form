@@ -20,6 +20,7 @@ export default function Home() {
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [showMicroCopy, setShowMicroCopy] = useState(false);
   const [microCopyData, setMicroCopyData] = useState<{ icon: string; text: string } | null>(null);
+  const [showTransition, setShowTransition] = useState(false);
   const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['q1']);
   const [timeRemaining, setTimeRemaining] = useState(90);
   const [timerStarted, setTimerStarted] = useState(false);
@@ -130,14 +131,13 @@ export default function Home() {
         (mc) => mc.condition === '*' || mc.condition === option
       );
       if (microCopy) {
-        // Mostrar micro-copy
-        setTimeout(() => {
-          setMicroCopyData({ icon: microCopy.icon, text: microCopy.text });
-          setShowMicroCopy(true);
-        }, 300);
+        // Mostrar tela de transição com micro-texto em tela cheia
+        setMicroCopyData({ icon: microCopy.icon, text: microCopy.text });
+        setShowTransition(true);
 
         // Avançar automaticamente após 2 segundos
         setTimeout(async () => {
+          setShowTransition(false);
           // Salvar resposta e avançar
           const fieldMap: Record<QuestionId, keyof FormData> = {
             q1: 'name',
@@ -642,6 +642,44 @@ export default function Home() {
           window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank');
         }}
       />
+
+      {/* Tela de Transição com Micro-texto em Tela Cheia */}
+      <AnimatePresence>
+        {showTransition && microCopyData && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#FF6B35]/20 via-background to-[#6B2D5C]/20 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="text-center px-8 max-w-2xl"
+            >
+              <motion.div
+                initial={{ y: 20 }}
+                animate={{ y: 0 }}
+                transition={{ delay: 0.2, duration: 0.4 }}
+                className="text-6xl mb-6"
+              >
+                {microCopyData.icon}
+              </motion.div>
+              <motion.p
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
+                className="text-2xl md:text-3xl font-semibold text-foreground leading-relaxed"
+              >
+                {microCopyData.text}
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="min-h-screen bg-background">
       {/* Hero Section */}
