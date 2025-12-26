@@ -20,3 +20,6 @@
 - [x] Conectar botão WhatsApp ao link: https://wa.me/5542999764056?text=*Ol%C3%A1%2C%20quero%20entender%20melhor%20sobre%20o%20Gymnamic!*
 - [x] Testar fluxo completo até checkout
 - [x] Validar salvamento de WhatsApp no banco de dados
+
+## Ajustes Finais
+- [x] Atualizar link do botão "Entender melhor o plano" para https://gymnamic.com.br/como-funciona/

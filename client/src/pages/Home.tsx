@@ -368,7 +368,7 @@ export default function Home() {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={() => window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank')}
+                onClick={() => window.open('https://gymnamic.com.br/como-funciona/', '_blank')}
                 className="w-full text-lg h-14 border-2"
               >
                 <Smartphone className="w-5 h-5 mr-2" />
