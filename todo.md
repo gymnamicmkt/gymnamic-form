@@ -70,3 +70,6 @@
 - [x] Remover ** visíveis nos micro-textos (não encontrados - textos já corretos)
 - [x] Atualizar frase antes da oferta conforme solicitado
 - [x] Gerar transcrição completa do formulário para ChatGPT
+
+## Ajuste Visual - Popup Exit-Intent
+- [x] Substituir ícone X vermelho por ícone de pessoa (User) neutro

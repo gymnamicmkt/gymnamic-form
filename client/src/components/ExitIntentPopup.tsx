@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { X, Sparkles, AlertCircle } from 'lucide-react';
+import { User, Sparkles, AlertCircle } from 'lucide-react';
 
 interface ExitIntentPopupProps {
   show: boolean;
@@ -36,7 +36,7 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
                 onClick={onClose}
                 className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
               >
-                <X className="w-5 h-5" />
+                <User className="w-5 h-5" />
               </button>
 
               {/* Icon */}
