@@ -510,10 +510,7 @@ export default function Home() {
               className="text-center mb-6"
             >
               <p className="text-lg text-foreground/90 leading-relaxed mb-4">
-                Com base nas suas respostas, fica claro: <strong>você não precisa tentar mais — precisa treinar certo.</strong>
-              </p>
-              <p className="text-base text-foreground/80 leading-relaxed">
-                Você pode aplicar esse tipo de treino agora.
+                Você pode já fazer o seu próximo treino com base científica e 100% de acordo com seu corpo e seu objetivo.
               </p>
               <p className="text-base text-foreground/80 leading-relaxed">
                 Liberamos o acesso ao Gymnamic por um valor simbólico, muito abaixo do que esse tipo de planejamento custa fora de um app.

@@ -65,3 +65,8 @@
 - [x] Ocultar pergunta atual durante exibição do micro-texto
 - [x] Animar entrada e saída do micro-texto (fade-in/fade-out)
 - [x] Testar fluxo completo com transições imersivas
+
+## Correções de Formatação Markdown
+- [x] Remover ** visíveis nos micro-textos (não encontrados - textos já corretos)
+- [x] Atualizar frase antes da oferta conforme solicitado
+- [x] Gerar transcrição completa do formulário para ChatGPT
