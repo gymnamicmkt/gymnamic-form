@@ -36,3 +36,10 @@
 - [x] Definir nomes de treinos científicos impactantes (1 palavra)
 - [x] Implementar lógica de roteamento para desfecho correto
 - [x] Testar todos os 4 caminhos possíveis
+
+## Otimização de Micro-textos (Regra de Ouro)
+- [x] Revisar todos os micro-textos existentes
+- [x] Reduzir para 1 linha cada
+- [x] Tornar afirmativos (confirma dor ou antecipa solução)
+- [x] Garantir desaparecimento automático em 1,5-2s
+- [x] Testar timing e transições

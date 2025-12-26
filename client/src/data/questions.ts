@@ -42,27 +42,27 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: 'Não sei montar um treino',
-        text: 'O Gymnamic cria seu treino periodizado automaticamente, baseado em ciência.',
+        text: 'Isso é mais comum do que você imagina.',
         icon: '💡',
       },
       {
         condition: 'Perco a motivação rápido',
-        text: 'Nosso sistema é feito pra criar hábito, não depender de motivação.',
+        text: 'Motivação não sustenta treino — método sim.',
         icon: '🔥',
       },
       {
         condition: 'Academia muito cheia',
-        text: 'Máquina ocupada? Troque o exercício em 2 segundos sem perder o treino.',
+        text: 'Isso trava o treino de todo mundo.',
         icon: '⚡',
       },
       {
         condition: 'Já tentei e não vi resultado',
-        text: 'Progressão científica + testes de carga = resultados reais e mensuráveis.',
+        text: 'Sem método, esforço não vira resultado.',
         icon: '📊',
       },
       {
-        condition: 'Falta de tempo/rotina bagunçada',
-        text: 'Treinos flexíveis que se adaptam à sua rotina real.',
+        condition: 'Falta de tempo/rotina baguçada',
+        text: 'Rotina real exige treino flexível.',
         icon: '⏱️',
       },
     ],
@@ -101,28 +101,28 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: 'Sigo um app de treino',
-        text: 'Diferente de apps genéricos, o Gymnamic usa periodização científica e se adapta à realidade da academia.',
+        text: 'A maioria dos apps não usa periodização real.',
         icon: '💡',
       },
       {
         condition: 'Tenho personal trainer',
-        text: 'O Gymnamic complementa seu treino com flexibilidade e controle total das cargas.',
+        text: 'Personal + método científico = combinação perfeita.',
         icon: '🎯',
       },
       {
         condition: 'Monto meu próprio treino',
-        text: 'Imagine ter um treino científico que se adapta quando a máquina está ocupada.',
-        icon: '📱',
+        text: 'Você já tem disciplina — falta estrutura científica.',
+        icon: '💪',
       },
       {
         condition: 'Uso planilha/caderno',
-        text: 'Imagine ter um treino científico que se adapta quando a máquina está ocupada.',
-        icon: '📱',
+        text: 'Planilha não se adapta quando a academia está cheia.',
+        icon: '📝',
       },
       {
         condition: 'Peço ajuda na academia',
-        text: 'Imagine ter um treino científico que se adapta quando a máquina está ocupada.',
-        icon: '📱',
+        text: 'Orientação inconsistente não gera progresso consistente.',
+        icon: '🤝',
       },
     ],
     nextQuestion: () => 'q4',
@@ -142,27 +142,27 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: 'Não sei se estou evoluindo',
-        text: 'O Gymnamic registra todas as cargas e mostra sua evolução real a cada treino.',
-        icon: '📊',
+        text: 'Sem registro, você treina no escuro.',
+        icon: '📈',
       },
       {
         condition: 'Treino sempre a mesma coisa',
-        text: 'Periodização científica: seu treino muda nas horas certas pra garantir progresso.',
+        text: 'Corpo se adapta — treino precisa mudar.',
         icon: '🔄',
       },
       {
         condition: 'Academia cheia, perco tempo',
-        text: 'Troque exercícios instantaneamente quando a máquina estiver ocupada.',
+        text: 'Perder ritmo é perder resultado.',
         icon: '⚡',
       },
       {
         condition: 'Não sei ajustar as cargas',
-        text: 'Teste de carga máxima + cálculo automático das cargas ideais pra cada fase.',
+        text: 'Carga errada = progresso travado.',
         icon: '💪',
       },
       {
         condition: 'Falta de orientação clara',
-        text: 'Vídeos, instruções e treino completo na palma da mão.',
+        text: 'Treinar sem direção é treinar sem resultado.',
         icon: '🎯',
       },
     ],
@@ -200,7 +200,7 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: '*',
-        text: 'O Gymnamic resolve exatamente isso: treino científico + flexibilidade real + progressão visível.',
+        text: 'A maioria dos apps falha exatamente nisso.',
         icon: '✨',
       },
     ],
@@ -235,7 +235,7 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: '*',
-        text: 'É exatamente pra isso que o Gymnamic existe.',
+        text: 'Isso muda tudo quando você resolve.',
         icon: '🎯',
       },
     ],
@@ -254,7 +254,7 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: '*',
-        text: 'O Gymnamic é diferente: periodização validada por ciência, feita por especialistas em treinamento de força.',
+        text: 'Treino científico não é o mesmo que treino gerado por IA.',
         icon: '💡',
       },
     ],
