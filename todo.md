@@ -43,3 +43,7 @@
 - [x] Tornar afirmativos (confirma dor ou antecipa solução)
 - [x] Garantir desaparecimento automático em 1,5-2s
 - [x] Testar timing e transições
+
+## Correção de Bug - Validação de Email
+- [x] Corrigir schema Zod de validação de email no backend
+- [x] Testar salvamento de leads com emails válidos

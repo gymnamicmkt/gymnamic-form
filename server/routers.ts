@@ -24,7 +24,7 @@ export const appRouter = router({
       .input(
         z.object({
           name: z.string().min(1),
-          email: z.string().email(),
+          email: z.string().email({ message: 'Email inválido' }).or(z.string().regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Email inválido')),
           whatsapp: z.string().optional(),
           trainingFrequency: z.string().optional(),
           satisfaction: z.string().optional(),
