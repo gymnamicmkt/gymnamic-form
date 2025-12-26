@@ -73,3 +73,10 @@
 
 ## Ajuste Visual - Popup Exit-Intent
 - [x] Substituir ícone X vermelho por ícone de pessoa (User) neutro
+
+## Simplificação do Popup Exit-Intent
+- [x] Remover ícone central decorativo
+- [x] Reduzir texto ao mínimo essencial
+- [x] Remover lista de benefícios
+- [x] Simplificar layout e espaçamento
+- [x] Manter apenas título, frase curta e 2 botões
