@@ -17,6 +17,8 @@ export default function Home() {
   const [showMicroCopy, setShowMicroCopy] = useState(false);
   const [microCopyData, setMicroCopyData] = useState<{ icon: string; text: string } | null>(null);
   const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['q1']);
+  const [timeRemaining, setTimeRemaining] = useState(90);
+  const [timerStarted, setTimerStarted] = useState(false);
 
   const currentQuestion = questions[currentQuestionId];
   const totalQuestions = 10;
@@ -28,6 +30,30 @@ export default function Home() {
     setShowMicroCopy(false);
     setMicroCopyData(null);
   }, [currentQuestionId]);
+
+  // Timer effect - starts when user begins answering
+  useEffect(() => {
+    if (!timerStarted || currentQuestionId === 'final' || timeRemaining <= 0) return;
+
+    const interval = setInterval(() => {
+      setTimeRemaining((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [timerStarted, currentQuestionId, timeRemaining]);
+
+  // Start timer when user interacts with first question
+  useEffect(() => {
+    if (currentQuestionId === 'q1' && !timerStarted && (currentAnswer || selectedOptions.length > 0)) {
+      setTimerStarted(true);
+    }
+  }, [currentAnswer, selectedOptions, currentQuestionId, timerStarted]);
 
   const handleTextInput = (value: string) => {
     setCurrentAnswer(value);
@@ -255,7 +281,13 @@ export default function Home() {
                   <ProgressRing progress={currentProgress} total={totalQuestions} />
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground">Pergunta {currentProgress} de {totalQuestions}</p>
-                    <p className="text-xs text-muted-foreground mt-1">~{Math.max(0, 90 - currentProgress * 8)}s restantes</p>
+                    <p className={`text-xs font-semibold mt-1 transition-colors ${
+                      timeRemaining <= 20 ? 'text-destructive animate-pulse' : 
+                      timeRemaining <= 45 ? 'text-[#FF8E53]' : 
+                      'text-muted-foreground'
+                    }`}>
+                      ⏱️ {timeRemaining}s restantes
+                    </p>
                   </div>
                 </div>
 
