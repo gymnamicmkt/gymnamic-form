@@ -25,6 +25,7 @@ export const appRouter = router({
         z.object({
           name: z.string().min(1),
           email: z.string().email(),
+          whatsapp: z.string().optional(),
           trainingFrequency: z.string().optional(),
           satisfaction: z.string().optional(),
           mainObstacle: z.string().optional(),

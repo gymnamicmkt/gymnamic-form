@@ -1,0 +1,22 @@
+# Gymnamic Form - TODO
+
+## Funcionalidades Implementadas
+- [x] Formulário conversacional com 10 perguntas
+- [x] Lógica condicional (3 ramificações)
+- [x] Micro-copies dinâmicas (12 variações)
+- [x] Cronômetro regressivo de 90 segundos
+- [x] Anel de progresso circular
+- [x] Design responsivo mobile-first
+- [x] Integração full-stack com banco de dados
+- [x] API tRPC para salvar leads
+- [x] Validação de email
+
+## Novas Funcionalidades (Em Desenvolvimento)
+- [x] Adicionar campo de WhatsApp ao formulário (pergunta 11)
+- [x] Atualizar schema do banco para incluir campo whatsapp
+- [x] Criar página de prova social com 4 depoimentos
+- [x] Adicionar oferta apelativa (de R$ 49,90 por R$ 9,90/mês - 80% OFF)
+- [x] Conectar botão "Assinar agora" ao checkout: https://pagamento.gymnamic.com/pt/produto/verao-r-990
+- [x] Conectar botão WhatsApp ao link: https://wa.me/5542999764056?text=*Ol%C3%A1%2C%20quero%20entender%20melhor%20sobre%20o%20Gymnamic!*
+- [x] Testar fluxo completo até checkout
+- [x] Validar salvamento de WhatsApp no banco de dados

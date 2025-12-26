@@ -12,6 +12,7 @@ export interface FormData {
   awareness: string;
   attractions: string[];
   email: string;
+  whatsapp?: string;
 }
 
 export type QuestionId = 
@@ -28,6 +29,8 @@ export type QuestionId =
   | 'q8' 
   | 'q9' 
   | 'q10'
+  | 'q11'
+  | 'testimonials'
   | 'final';
 
 export interface MicroCopy {

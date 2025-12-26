@@ -281,6 +281,21 @@ export const questions: Record<QuestionId, Question> = {
     text: 'Por último: qual seu melhor email?',
     type: 'email',
     placeholder: 'seu@email.com',
+    nextQuestion: () => 'q11',
+  },
+  
+  q11: {
+    id: 'q11',
+    text: 'E qual o seu WhatsApp? (para enviarmos o acesso)',
+    type: 'text',
+    placeholder: '(42) 99999-9999',
+    nextQuestion: () => 'testimonials',
+  },
+  
+  testimonials: {
+    id: 'testimonials',
+    text: '',
+    type: 'single',
     nextQuestion: () => 'final',
   },
   

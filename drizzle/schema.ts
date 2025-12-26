@@ -42,6 +42,7 @@ export const leads = mysqlTable("leads", {
   topPriority: text("topPriority"),
   awareness: text("awareness"),
   attractions: text("attractions"),
+  whatsapp: varchar("whatsapp", { length: 20 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

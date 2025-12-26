@@ -23,7 +23,7 @@ export default function Home() {
   const [timerStarted, setTimerStarted] = useState(false);
 
   const currentQuestion = questions[currentQuestionId];
-  const totalQuestions = 10;
+  const totalQuestions = 11;
   const currentProgress = questionHistory.length;
 
   // tRPC mutation to save lead
@@ -119,6 +119,8 @@ export default function Home() {
       q8: 'awareness',
       q9: 'attractions',
       q10: 'email',
+      q11: 'whatsapp',
+      testimonials: 'name',
       final: 'name',
     };
 
@@ -133,12 +135,13 @@ export default function Home() {
     if (currentQuestion.nextQuestion) {
       const nextId = currentQuestion.nextQuestion(answer);
       
-      // Se for a última pergunta (email), salvar no banco de dados
-      if (currentQuestionId === 'q10' && updatedFormData.email) {
+      // Se for a pergunta de WhatsApp (q11), salvar no banco de dados
+      if (currentQuestionId === 'q11' && updatedFormData.email && updatedFormData.whatsapp) {
         try {
           await saveLeadMutation.mutateAsync({
             name: updatedFormData.name || '',
             email: updatedFormData.email,
+            whatsapp: updatedFormData.whatsapp,
             trainingFrequency: updatedFormData.trainingFrequency,
             satisfaction: updatedFormData.satisfaction,
             mainObstacle: updatedFormData.mainObstacle,
@@ -180,6 +183,100 @@ export default function Home() {
     }
     return text;
   };
+
+  // Página de depoimentos (testimonials)
+  if (currentQuestionId === 'testimonials') {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-5xl w-full"
+        >
+          <div className="bg-card rounded-2xl shadow-2xl p-8 md:p-12 border border-border">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Veja os resultados de quem optou pelo <span className="text-[#FF6B35]">mesmo plano</span> oferecido para você
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Pessoas reais, resultados reais com o Gymnamic
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              {[
+                {
+                  name: 'Rafael Costa',
+                  age: 28,
+                  result: '+8kg de massa muscular',
+                  quote: 'Finalmente consegui sair do platô. O sistema de progressão de cargas é muito inteligente e os treinos se adaptam quando a academia está lotada. Melhor investimento que fiz!',
+                  timeframe: 'em 4 meses',
+                  avatar: '💪',
+                },
+                {
+                  name: 'Mariana Silva',
+                  age: 32,
+                  result: '-12kg e definição visível',
+                  quote: 'Treino há anos mas nunca tinha visto resultado tão rápido. A periodização científica faz TODA diferença. Agora sei exatamente o que fazer em cada treino.',
+                  timeframe: 'em 5 meses',
+                  avatar: '🔥',
+                },
+                {
+                  name: 'Lucas Mendes',
+                  age: 25,
+                  result: 'Criou hábito de treinar 4x/semana',
+                  quote: 'Sempre desistia depois de 2 meses. Com o Gymnamic consegui manter a consistência porque o app torna tudo mais simples e motivador. Já são 6 meses sem falhar!',
+                  timeframe: 'em 6 meses',
+                  avatar: '🎯',
+                },
+                {
+                  name: 'Juliana Oliveira',
+                  age: 29,
+                  result: '+40% de força em todos os exercícios',
+                  quote: 'Os testes de carga máxima e o acompanhamento automático me fizeram evoluir muito mais rápido. Agora treino com confiança e vejo progresso real a cada semana.',
+                  timeframe: 'em 3 meses',
+                  avatar: '⚡',
+                },
+              ].map((testimonial, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-accent/5 rounded-xl p-6 border border-border hover:border-[#FF6B35]/30 transition-colors"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
+                      {testimonial.avatar}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-lg">{testimonial.name}, {testimonial.age}</h3>
+                      <p className="text-sm text-[#FF6B35] font-medium">{testimonial.result}</p>
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground italic mb-3">"{testimonial.quote}"</p>
+                  <p className="text-xs text-muted-foreground font-medium">{testimonial.timeframe}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            <Button
+              size="lg"
+              onClick={() => {
+                setCurrentQuestionId('final');
+                setQuestionHistory((prev) => [...prev, 'final']);
+              }}
+              className="w-full text-lg h-14 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
+            >
+              <Sparkles className="w-5 h-5 mr-2" />
+              Ver minha oferta exclusiva
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
 
   if (currentQuestionId === 'final') {
     return (
@@ -236,35 +333,61 @@ export default function Home() {
               </p>
             </div>
 
+            {/* Oferta Apelativa */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="bg-gradient-to-r from-[#FF6B35]/10 to-[#FFB84D]/10 rounded-xl p-6 mb-6 border-2 border-[#FF6B35]/30"
+            >
+              <div className="text-center">
+                <p className="text-sm text-muted-foreground mb-2">🔥 OFERTA EXCLUSIVA DE VERÃO</p>
+                <div className="flex items-center justify-center gap-3 mb-2">
+                  <span className="text-2xl text-muted-foreground line-through">R$ 49,90</span>
+                  <span className="text-4xl font-bold text-[#FF6B35]">R$ 9,90/mês</span>
+                </div>
+                <div className="inline-block bg-[#FF6B35] text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">
+                  Mais de 80% de desconto!
+                </div>
+                <p className="text-foreground font-medium">
+                  🎯 Meter o shape em 2026 nunca foi tão acessível!
+                </p>
+              </div>
+            </motion.div>
+
             <div className="space-y-4">
               <Button
                 size="lg"
+                onClick={() => window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank')}
                 className="w-full text-lg h-14 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
-                Quero começar agora por R$ 9,90/mês
+                Assinar agora por R$ 9,90/mês
               </Button>
 
               <Button
                 size="lg"
                 variant="outline"
+                onClick={() => window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank')}
                 className="w-full text-lg h-14 border-2"
               >
                 <Smartphone className="w-5 h-5 mr-2" />
-                Ver como funciona
+                Entender melhor o plano
               </Button>
 
               <button
+                onClick={() => window.open('https://wa.me/5542999764056?text=*Ol%C3%A1%2C%20quero%20entender%20melhor%20sobre%20o%20Gymnamic!*', '_blank')}
                 className="w-full text-center text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center gap-2 py-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                Prefiro tirar dúvidas no WhatsApp
+                Falar no WhatsApp
               </button>
             </div>
 
             <p className="text-center text-sm text-muted-foreground mt-6">
-              ⏰ <strong>Oferta de lançamento:</strong> Plano anual por apenas R$ 9,90/mês (menos de R$ 120/ano).<br />
-              Cancele quando quiser, sem burocracia.
+              ✅ Plano anual por apenas R$ 9,90/mês (menos de R$ 120/ano)<br />
+              ✅ Cancele quando quiser, sem burocracia<br />
+              ✅ Acesso imediato após pagamento
             </p>
           </div>
         </motion.div>
