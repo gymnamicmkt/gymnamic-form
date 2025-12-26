@@ -8,6 +8,8 @@ import { OptionButton } from '@/components/OptionButton';
 import { questions } from '@/data/questions';
 import { FormData, QuestionId } from '@/types/form';
 import { ArrowRight, Sparkles, Smartphone, MessageCircle } from 'lucide-react';
+import { trpc } from '@/lib/trpc';
+import { toast } from 'sonner';
 
 export default function Home() {
   const [currentQuestionId, setCurrentQuestionId] = useState<QuestionId>('q1');
@@ -23,6 +25,17 @@ export default function Home() {
   const currentQuestion = questions[currentQuestionId];
   const totalQuestions = 10;
   const currentProgress = questionHistory.length;
+
+  // tRPC mutation to save lead
+  const saveLeadMutation = trpc.leads.create.useMutation({
+    onSuccess: () => {
+      console.log('✅ Lead salvo no banco de dados com sucesso!');
+    },
+    onError: (error: unknown) => {
+      console.error('❌ Erro ao salvar lead:', error);
+      toast.error('Erro ao salvar seus dados. Tente novamente.');
+    },
+  });
 
   useEffect(() => {
     setCurrentAnswer('');
@@ -86,7 +99,7 @@ export default function Home() {
     });
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (!canProceed()) return;
 
     const answer = currentQuestion.type === 'multiple' ? selectedOptions : currentAnswer;
@@ -110,13 +123,41 @@ export default function Home() {
     };
 
     const field = fieldMap[currentQuestionId];
+    let updatedFormData = formData;
     if (field) {
-      setFormData((prev) => ({ ...prev, [field]: answer }));
+      updatedFormData = { ...formData, [field]: answer };
+      setFormData(updatedFormData);
     }
 
     // Navigate to next question
     if (currentQuestion.nextQuestion) {
       const nextId = currentQuestion.nextQuestion(answer);
+      
+      // Se for a última pergunta (email), salvar no banco de dados
+      if (currentQuestionId === 'q10' && updatedFormData.email) {
+        try {
+          await saveLeadMutation.mutateAsync({
+            name: updatedFormData.name || '',
+            email: updatedFormData.email,
+            trainingFrequency: updatedFormData.trainingFrequency,
+            satisfaction: updatedFormData.satisfaction,
+            mainObstacle: updatedFormData.mainObstacle,
+            mainProblem: updatedFormData.mainProblem,
+            usedAppBefore: updatedFormData.usedAppBefore,
+            whyStoppedApp: updatedFormData.whyStoppedApp,
+            mainGoal: updatedFormData.mainGoal,
+            topPriority: updatedFormData.topPriority,
+            awareness: updatedFormData.awareness,
+            attractions: Array.isArray(updatedFormData.attractions) 
+              ? updatedFormData.attractions.join(', ') 
+              : updatedFormData.attractions || '',
+          });
+        } catch (error) {
+          // Error already handled by onError callback
+          console.error('Failed to save lead:', error);
+        }
+      }
+      
       setCurrentQuestionId(nextId);
       setQuestionHistory((prev) => [...prev, nextId]);
     }
@@ -340,12 +381,12 @@ export default function Home() {
                     {/* Continue Button */}
                     <Button
                       onClick={handleNext}
-                      disabled={!canProceed()}
+                      disabled={!canProceed() || saveLeadMutation.isPending}
                       size="lg"
                       className="w-full mt-6 h-14 text-lg bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      Continuar
-                      <ArrowRight className="ml-2 w-5 h-5" />
+                      {saveLeadMutation.isPending ? 'Salvando...' : 'Continuar'}
+                      {!saveLeadMutation.isPending && <ArrowRight className="ml-2 w-5 h-5" />}
                     </Button>
                   </motion.div>
                 </AnimatePresence>
