@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { ProgressRing } from '@/components/ProgressRing';
 import { MicroCopy } from '@/components/MicroCopy';
 import { OptionButton } from '@/components/OptionButton';
+import { ExitIntentPopup } from '@/components/ExitIntentPopup';
 import { questions } from '@/data/questions';
 import { FormData, QuestionId } from '@/types/form';
 import { ArrowRight, Sparkles, Smartphone, MessageCircle } from 'lucide-react';
@@ -21,6 +22,9 @@ export default function Home() {
   const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['q1']);
   const [timeRemaining, setTimeRemaining] = useState(90);
   const [timerStarted, setTimerStarted] = useState(false);
+  const [offerTimeRemaining, setOfferTimeRemaining] = useState(15 * 60); // 15 minutos
+  const [spotsRemaining, setSpotsRemaining] = useState(47); // Vagas restantes
+  const [showExitPopup, setShowExitPopup] = useState(false);
 
   const currentQuestion = questions[currentQuestionId];
   const totalQuestions = 11;
@@ -67,6 +71,49 @@ export default function Home() {
       setTimerStarted(true);
     }
   }, [currentAnswer, selectedOptions, currentQuestionId, timerStarted]);
+
+  // Countdown timer da oferta (15 minutos)
+  useEffect(() => {
+    if (currentQuestionId !== 'final' || offerTimeRemaining <= 0) return;
+
+    const interval = setInterval(() => {
+      setOfferTimeRemaining((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [currentQuestionId, offerTimeRemaining]);
+
+  // Exit-intent popup
+  useEffect(() => {
+    if (currentQuestionId !== 'final') return;
+
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0 && !showExitPopup) {
+        setShowExitPopup(true);
+      }
+    };
+
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => document.removeEventListener('mouseleave', handleMouseLeave);
+  }, [currentQuestionId, showExitPopup]);
+
+  // Simular decremento de vagas (a cada 30-60 segundos)
+  useEffect(() => {
+    if (currentQuestionId !== 'final' || spotsRemaining <= 20) return;
+
+    const randomInterval = Math.floor(Math.random() * 30000) + 30000; // 30-60s
+    const timeout = setTimeout(() => {
+      setSpotsRemaining((prev) => Math.max(20, prev - 1));
+    }, randomInterval);
+
+    return () => clearTimeout(timeout);
+  }, [currentQuestionId, spotsRemaining]);
 
   const handleTextInput = (value: string) => {
     setCurrentAnswer(value);
@@ -333,7 +380,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Oferta Apelativa */}
+            {/* Oferta Apelativa com Countdown */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -349,6 +396,24 @@ export default function Home() {
                 <div className="inline-block bg-[#FF6B35] text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">
                   Mais de 80% de desconto!
                 </div>
+                
+                {/* Countdown Timer */}
+                <div className="bg-[#FF6B35]/20 rounded-lg p-3 mb-3 border border-[#FF6B35]/40">
+                  <p className="text-xs text-muted-foreground mb-1">⏰ Oferta expira em:</p>
+                  <div className="flex items-center justify-center gap-2 text-2xl font-bold text-[#FF6B35]">
+                    <span>{String(Math.floor(offerTimeRemaining / 60)).padStart(2, '0')}</span>
+                    <span className="animate-pulse">:</span>
+                    <span>{String(offerTimeRemaining % 60).padStart(2, '0')}</span>
+                  </div>
+                </div>
+
+                {/* Contador de Vagas */}
+                <div className="bg-yellow-500/10 rounded-lg p-2 mb-3 border border-yellow-500/30">
+                  <p className="text-sm font-semibold text-yellow-700 dark:text-yellow-400">
+                    ⚠️ Apenas <span className="text-lg">{spotsRemaining}</span> vagas restantes!
+                  </p>
+                </div>
+                
                 <p className="text-foreground font-medium">
                   🎯 Meter o shape em 2026 nunca foi tão acessível!
                 </p>
@@ -384,6 +449,21 @@ export default function Home() {
               </button>
             </div>
 
+            {/* FAQ Section */}
+            <div className="bg-accent/5 rounded-xl p-6 mt-6 border border-border">
+              <h3 className="font-semibold text-lg mb-4 text-center">Perguntas Frequentes</h3>
+              <div className="space-y-4">
+                <div className="bg-background rounded-lg p-4">
+                  <p className="font-semibold text-foreground mb-2">
+                    💰 Por R$ 9,90, tenho acesso completo?
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    <strong>Sim!</strong> Você tem acesso a <strong>todas as funcionalidades</strong> do app, incluindo treinos para alunos com patologias. Essa função é uma <strong>exclusividade do Gymnamic</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <p className="text-center text-sm text-muted-foreground mt-6">
               ✅ Plano anual por apenas R$ 9,90/mês (menos de R$ 120/ano)<br />
               ✅ Cancele quando quiser, sem burocracia<br />
@@ -396,7 +476,18 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      {/* Exit Intent Popup */}
+      <ExitIntentPopup
+        show={showExitPopup}
+        onClose={() => setShowExitPopup(false)}
+        onAccept={() => {
+          setShowExitPopup(false);
+          window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank');
+        }}
+      />
+
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/10 via-background to-[#6B2D5C]/10" />
@@ -549,6 +640,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -23,3 +23,9 @@
 
 ## Ajustes Finais
 - [x] Atualizar link do botão "Entender melhor o plano" para https://gymnamic.com.br/como-funciona/
+
+## Funcionalidades de Urgência e Conversão
+- [x] Countdown timer na tela de oferta (contagem regressiva)
+- [x] Popup de exit-intent (intenção de saída)
+- [x] Contador dinâmico de "vagas restantes"
+- [x] Seção FAQ com pergunta sobre acesso completo por R$ 9,90
