@@ -90,3 +90,6 @@
 
 ## Atualização FAQ - Especificação Plano Anual
 - [x] Atualizar resposta "Por R$ 9,90, tenho acesso completo?" para especificar que é valor mensal do plano anual
+
+## Teste A/B - Variação de Título
+- [x] Substituir subtítulo atual por "Descubra seu plano de treino científico em 60 segundos"

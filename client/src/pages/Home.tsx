@@ -816,9 +816,7 @@ export default function Home() {
                   em 60 segundos
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground">
-                  Se você chegou aqui, é porque sabe que seus treinos precisam evoluir.<br />
-                  A maneira de obter resultados reais e rápidos é com o planejamento de treinos científicos.<br />
-                  <strong>Quer apostar?</strong>
+                  Descubra seu plano de treino científico em 60 segundos.
                 </p>
               </div>
 
