@@ -80,3 +80,10 @@
 - [x] Remover lista de benefícios
 - [x] Simplificar layout e espaçamento
 - [x] Manter apenas título, frase curta e 2 botões
+
+## Ajustes Finais de Copy e Formatação (Escala)
+- [x] Atualizar micro-texto Q5A: "✨ A maioria dos apps falha exatamente nisso."
+- [x] Atualizar micro-texto Q7: "🎯 Resolver isso muda todo o jogo."
+- [x] Atualizar micro-texto Q8: "💡 Ciência organiza. IA genérica comete falhas constantes."
+- [x] Identificar e corrigir todos os erros de formatação com ** (negrito quebrado)
+- [x] Testar formulário completo sem erros visuais

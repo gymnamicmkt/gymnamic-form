@@ -54,19 +54,19 @@ const outcomes: Record<string, Outcome> = {
   iniciante: {
     id: 'iniciante',
     trainingName: 'Treino Científico DESTRAVAR',
-    enchantment: `{name}, você não está sozinho nessa sensação de não saber por onde começar. A verdade é que a maioria das pessoas que quer treinar sério esbarra no mesmo problema: **falta de direção clara**.
+    enchantment: `{name}, você não está sozinho nessa sensação de não saber por onde começar. A verdade é que a maioria das pessoas que quer treinar sério esbarra no mesmo problema: falta de direção clara.
 
 Você quer treinar, quer ver resultado, mas não tem certeza se está fazendo certo. E isso trava tudo.`,
-    diagnosis: `O problema não é falta de vontade. É falta de **estrutura**.
+    diagnosis: `O problema não é falta de vontade. É falta de estrutura.
 
 Sem um plano científico, você fica testando exercícios aleatórios, sem saber se está evoluindo, sem saber se a carga está certa, sem saber quando mudar o treino.
 
-E aí o que acontece? Você perde tempo, perde motivação e, pior: **não vê resultado**.`,
+E aí o que acontece? Você perde tempo, perde motivação e, pior: não vê resultado.`,
     solution: `O Gymnamic foi feito exatamente para isso.
 
-Ele cria seu treino científico completo, baseado em periodização validada, com **testes de carga máxima** para calcular as cargas certas pra você, vídeos de cada exercício e um sistema que te guia passo a passo.
+Ele cria seu treino científico completo, baseado em periodização validada, com testes de carga máxima para calcular as cargas certas pra você, vídeos de cada exercício e um sistema que te guia passo a passo.
 
-Não é um app genérico. É um **método estruturado** que funciona mesmo quando a academia está cheia — porque você pode trocar exercícios em 2 segundos sem perder o treino.
+Não é um app genérico. É um método estruturado que funciona mesmo quando a academia está cheia — porque você pode trocar exercícios em 2 segundos sem perder o treino.
 
 E o melhor: ele registra tudo. Você vê sua evolução real, treino a treino.`,
     cta: 'Ativar meu treino científico agora',
@@ -75,23 +75,23 @@ E o melhor: ele registra tudo. Você vê sua evolução real, treino a treino.`,
   estagnado: {
     id: 'estagnado',
     trainingName: 'Treino Científico PROGRESSO',
-    enchantment: `{name}, você já treina. Você já se esforça. Mas sente que está **travado no mesmo lugar**, certo?
+    enchantment: `{name}, você já treina. Você já se esforça. Mas sente que está travado no mesmo lugar, certo?
 
 Academia cheia, perda de tempo, treino sempre igual. E no final do mês, quando você se olha no espelho, parece que nada mudou.
 
-Isso não é falta de dedicação. É falta de **progressão estruturada**.`,
+Isso não é falta de dedicação. É falta de progressão estruturada.`,
     diagnosis: `O problema é que treinar sem periodização é como dirigir sem saber pra onde ir.
 
-Você faz força, sua, cansa — mas não tem **progressão planejada**. Sem isso, o corpo se adapta e para de responder.
+Você faz força, sua, cansa — mas não tem progressão planejada. Sem isso, o corpo se adapta e para de responder.
 
 E quando a academia está cheia? Você improvisa, perde o ritmo, e o treino vira uma bagunça.`,
     solution: `O Gymnamic resolve exatamente isso.
 
-Ele usa **periodização científica**: seu treino muda nas horas certas para garantir que você continue evoluindo. Não é treino genérico — é planejamento real.
+Ele usa periodização científica: seu treino muda nas horas certas para garantir que você continue evoluindo. Não é treino genérico — é planejamento real.
 
 E quando a máquina está ocupada? Você troca o exercício em 2 segundos, mantém o ritmo e não perde o treino.
 
-Além disso, o app registra todas as suas cargas e te mostra sua evolução real. Você **vê o progresso acontecendo**, treino a treino.`,
+Além disso, o app registra todas as suas cargas e te mostra sua evolução real. Você vê o progresso acontecendo, treino a treino.`,
     cta: 'Quero aplicar esse planejamento no meu treino',
   },
 
@@ -100,7 +100,7 @@ Além disso, o app registra todas as suas cargas e te mostra sua evolução real
     trainingName: 'Treino Científico RITMO',
     enchantment: `{name}, você já começou a treinar várias vezes. E várias vezes parou.
 
-Não é preguiça. Não é falta de vontade. É que **motivação não sustenta hábito** — e sem hábito, não tem resultado.
+Não é preguiça. Não é falta de vontade. É que motivação não sustenta hábito — e sem hábito, não tem resultado.
 
 O problema não é você. É o sistema que você está usando.`,
     diagnosis: `A maioria dos apps de treino te joga um monte de exercícios e espera que você se vire.
@@ -109,14 +109,14 @@ Mas quando a rotina aperta, quando a academia está cheia, quando você perde um
 
 E aí você volta pra estaca zero. De novo.
 
-O que você precisa não é mais motivação. É um **sistema que te ajuda a manter o ritmo**, mesmo quando a vida complica.`,
+O que você precisa não é mais motivação. É um sistema que te ajuda a manter o ritmo, mesmo quando a vida complica.`,
     solution: `O Gymnamic foi feito pra isso.
 
-Ele não depende de motivação. Ele **cria hábito** com treinos flexíveis, que se adaptam à sua rotina real.
+Ele não depende de motivação. Ele cria hábito com treinos flexíveis, que se adaptam à sua rotina real.
 
 Academia cheia? Troca o exercício em 2 segundos. Perdeu um dia? O treino se ajusta. Sem culpa, sem desespero.
 
-E tem mais: ele usa **periodização científica**, então você vê resultado rápido — e resultado é o que te mantém voltando.
+E tem mais: ele usa periodização científica, então você vê resultado rápido — e resultado é o que te mantém voltando.
 
 O app registra tudo, te mostra sua evolução e te lembra: você está progredindo. Mesmo nos dias difíceis.`,
     cta: 'Começar com esse treino',
@@ -127,23 +127,23 @@ O app registra tudo, te mostra sua evolução e te lembra: você está progredin
     trainingName: 'Treino Científico DOMÍNIO',
     enchantment: `{name}, você já treina com consistência. Você já sabe o que funciona — ou pelo menos, deveria saber.
 
-Mas tem algo te incomodando: você sente que **poderia estar evoluindo mais rápido**.
+Mas tem algo te incomodando: você sente que poderia estar evoluindo mais rápido.
 
 E você está certo.`,
-    diagnosis: `O problema não é esforço. É **método**.
+    diagnosis: `O problema não é esforço. É método.
 
 A maioria dos treinos — até os que parecem bons — são genéricos ou baseados em "feeling". Sem periodização real, sem controle de cargas, sem adaptação à realidade da academia.
 
 Resultado? Você treina pesado, mas não tem certeza se está evoluindo. E quando a academia está cheia, você improvisa e perde o ritmo.`,
     solution: `O Gymnamic é diferente.
 
-Ele usa **periodização científica validada**, feita por especialistas em treinamento de força. Não é IA genérica — é método estruturado.
+Ele usa periodização científica validada, feita por especialistas em treinamento de força. Não é IA genérica — é método estruturado.
 
 Você tem controle total das cargas, com testes de carga máxima e cálculo automático das cargas ideais para cada fase.
 
 E quando a máquina está ocupada? Você troca o exercício em 2 segundos, mantém a intensidade e não perde o treino.
 
-O app registra tudo e te mostra sua evolução real. Você **domina seu treino** — não fica no escuro.`,
+O app registra tudo e te mostra sua evolução real. Você domina seu treino — não fica no escuro.`,
     cta: 'Ativar meu treino científico agora',
   },
 };

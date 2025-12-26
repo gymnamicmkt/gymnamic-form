@@ -235,7 +235,7 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: '*',
-        text: 'Isso muda tudo quando você resolve.',
+        text: 'Resolver isso muda todo o jogo.',
         icon: '🎯',
       },
     ],
@@ -254,7 +254,7 @@ export const questions: Record<QuestionId, Question> = {
     microCopies: [
       {
         condition: '*',
-        text: 'Treino científico não é o mesmo que treino gerado por IA.',
+        text: 'Ciência organiza. IA genérica comete falhas constantes.',
         icon: '💡',
       },
     ],
