@@ -101,3 +101,6 @@
 - [x] Criar templates HTML personalizados por desfecho (DESTRAVAR, PROGRESSO, RITMO, DOMÍNIO)
 - [x] Integrar envio automático no router de leads (server/routers.ts)
 - [x] Testar envio de email com lead real (documentação completa gerada)
+
+## Ajuste Visual - Ícone FAQ
+- [x] Substituir ícone X vermelho por emoji de pessoa neutra (😐) na seção FAQ

@@ -600,7 +600,7 @@ export default function Home() {
                 </div>
                 <div className="bg-background rounded-lg p-4">
                   <p className="font-semibold text-foreground mb-2">
-                    ❌ Posso cancelar quando quiser?
+                    😐 Posso cancelar quando quiser?
                   </p>
                   <p className="text-sm text-muted-foreground">
                     <strong>Sim.</strong> O cancelamento pode ser feito a qualquer momento, sem multa ou burocracia.

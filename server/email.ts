@@ -2,7 +2,8 @@ import { Resend } from 'resend';
 import { ENV } from './_core/env';
 import { Outcome } from '@/data/outcomes';
 
-const resend = new Resend(ENV.RESEND_API_KEY);
+// Inicializar Resend apenas se API key estiver configurada
+const resend = ENV.RESEND_API_KEY ? new Resend(ENV.RESEND_API_KEY) : null;
 
 interface SendWelcomeEmailParams {
   to: string;
@@ -14,6 +15,12 @@ interface SendWelcomeEmailParams {
  * Envia email de boas-vindas personalizado para novo lead
  */
 export async function sendWelcomeEmail({ to, name, outcome }: SendWelcomeEmailParams) {
+  // Verificar se Resend está configurado
+  if (!resend) {
+    console.warn('⚠️ RESEND_API_KEY não configurada. Email não será enviado.');
+    return { success: false, error: 'RESEND_API_KEY não configurada' };
+  }
+  
   try {
     const html = generateEmailHTML(name, outcome);
     
