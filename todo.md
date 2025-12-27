@@ -104,3 +104,7 @@
 
 ## Ajuste Visual - Ícone FAQ
 - [x] Substituir ícone X vermelho por emoji de pessoa neutra (😐) na seção FAQ
+
+## Branding - Logo Gymnamic
+- [x] Copiar logo laranja para /client/public/images/
+- [x] Substituir ProgressRing pelo logo do Gymnamic no formulário

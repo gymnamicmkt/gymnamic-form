@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ProgressRing } from '@/components/ProgressRing';
+// import { ProgressRing } from '@/components/ProgressRing'; // Substituído pelo logo
 import { MicroCopy } from '@/components/MicroCopy';
 import { OptionButton } from '@/components/OptionButton';
 import { ExitIntentPopup } from '@/components/ExitIntentPopup';
@@ -696,7 +696,17 @@ export default function Home() {
               <div className="bg-card rounded-2xl shadow-2xl p-6 md:p-8 border border-border">
                 {/* Progress */}
                 <div className="flex items-center justify-between mb-8">
-                  <ProgressRing progress={currentProgress} total={totalQuestions} />
+                  <div className="flex items-center gap-3">
+                    <img 
+                      src="/images/gymnamic-logo.png" 
+                      alt="Gymnamic" 
+                      className="w-12 h-12 object-contain"
+                    />
+                    <div className="text-left">
+                      <p className="text-sm font-semibold text-foreground">Gymnamic</p>
+                      <p className="text-xs text-muted-foreground">Treino Científico</p>
+                    </div>
+                  </div>
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground">Pergunta {currentProgress} de {totalQuestions}</p>
                     <p className={`text-xs font-semibold mt-1 transition-colors ${
