@@ -133,3 +133,8 @@
 ## Adicionar Foto da Isabela Nunes
 - [x] Copiar foto da Isabela para o projeto
 - [x] Adicionar foto da Isabela aos depoimentos principais (completar 100% com fotos reais)
+
+## Ajustes de Depoimentos e Capa
+- [x] Adicionar Fernanda Berdéde aos depoimentos principais (após Rafael)
+- [x] Ajustar crop da foto da Isabela (remover parte inferior)
+- [x] Substituir imagem de capa pela nova foto da academia com logo Gymnamic

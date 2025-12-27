@@ -360,7 +360,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {[
                 {
                   name: 'Sabrina Ferrari',
@@ -383,6 +383,13 @@ export default function Home() {
                   quote: 'Parei de repetir estímulos, evoluí, exames melhoraram. Treino essencial para qualidade de vida.',
                   instagram: 'https://www.instagram.com/rafaelmathias__/',
                   photo: '/images/testimonials/rafael.jpg',
+                },
+                {
+                  name: 'Fernanda Berdéde',
+                  result: 'Periodização trouxe constância e direção',
+                  quote: 'Periodização científica trouxe constância e direção. Sei exatamente o que fazer.',
+                  instagram: 'https://www.instagram.com/fernandaberdede/',
+                  photo: '/images/testimonials/fernanda.jpg',
                 },
               ].map((testimonial, index) => (
                 <motion.div
@@ -847,8 +854,8 @@ export default function Home() {
               {/* Hero Image */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="/images/gymnamic-hero-bg.png"
-                  alt="Gymnamic - Treino Científico"
+                  src="/images/hero-cover.jpg"
+                  alt="Gymnamic - O treino que vicia"
                   className="w-full h-auto"
                 />
               </div>
