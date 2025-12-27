@@ -367,7 +367,7 @@ export default function Home() {
                   result: 'Criou hábito e transformou o corpo',
                   quote: 'Não gostava de academia. Hoje treinar é parte da minha vida. Reduzi gordura, ganhei força e resistência.',
                   instagram: 'https://www.instagram.com/saaaferrari/',
-                  avatar: '💜',
+                  photo: '/images/testimonials/sabrina.jpg',
                 },
                 {
                   name: 'Isabela Nunes',

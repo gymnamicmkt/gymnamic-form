@@ -124,3 +124,8 @@
 ## Ajuste de Layout - Fotos dos Depoimentos
 - [x] Mudar fotos de circular para formato vertical retangular
 - [x] Centralizar fotos e manter aspecto original das imagens
+
+## Adicionar Foto da Sabrina e Ajustar Rafael
+- [x] Copiar e processar foto da Sabrina Ferrari
+- [x] Fazer crop da foto do Rafael (focar em rosto e corpo, remover parte inferior)
+- [x] Adicionar foto da Sabrina aos depoimentos principais
