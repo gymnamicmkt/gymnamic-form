@@ -113,3 +113,6 @@
 - [x] Substituir 4 depoimentos atuais por 3 novos (Sabrina, Isabela, Rafael)
 - [x] Criar 2 depoimentos extras para exit-intent (Fernanda, Dariane)
 - [x] Adicionar CTA "Tenha resultados também!" no exit-intent
+
+## Ajuste de Urgência - Cronômetro
+- [x] Reduzir cronômetro da oferta final de 5 minutos para 3 minutos

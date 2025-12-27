@@ -24,7 +24,7 @@ export default function Home() {
   const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['q1']);
   const [timeRemaining, setTimeRemaining] = useState(90);
   const [timerStarted, setTimerStarted] = useState(false);
-  const [offerTimeRemaining, setOfferTimeRemaining] = useState(15 * 60); // 15 minutos
+  const [offerTimeRemaining, setOfferTimeRemaining] = useState(3 * 60); // 3 minutos
   const [spotsRemaining, setSpotsRemaining] = useState(47); // Vagas restantes
   const [showExitPopup, setShowExitPopup] = useState(false);
 
