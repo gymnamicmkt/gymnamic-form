@@ -392,22 +392,28 @@ export default function Home() {
                   transition={{ delay: index * 0.1 }}
                   className="bg-accent/5 rounded-xl p-6 border border-border hover:border-[#FF6B35]/30 transition-colors"
                 >
-                  <div className="flex items-center gap-3 mb-4">
-                    {testimonial.photo ? (
+                  {testimonial.photo ? (
+                    <div className="mb-4">
                       <img 
                         src={testimonial.photo} 
                         alt={testimonial.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-[#FF6B35]"
+                        className="w-full h-64 object-cover rounded-lg border-2 border-[#FF6B35]"
                       />
-                    ) : (
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-3 mb-4">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
                         {testimonial.avatar}
                       </div>
-                    )}
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-lg">{testimonial.name}</h3>
-                      <p className="text-sm text-[#FF6B35] font-medium">{testimonial.result}</p>
+                      <div className="flex-1">
+                        <h3 className="font-semibold text-lg">{testimonial.name}</h3>
+                        <p className="text-sm text-[#FF6B35] font-medium">{testimonial.result}</p>
+                      </div>
                     </div>
+                  )}
+                  <div className="mb-3">
+                    <h3 className="font-semibold text-lg mb-1">{testimonial.name}</h3>
+                    <p className="text-sm text-[#FF6B35] font-medium mb-2">{testimonial.result}</p>
                   </div>
                   <p className="text-muted-foreground italic mb-3">"{testimonial.quote}"</p>
                   {testimonial.timeframe && (

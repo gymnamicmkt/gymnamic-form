@@ -48,51 +48,43 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
                 {/* Depoimentos curtos */}
                 <div className="space-y-3 mb-6">
                   <div className="bg-accent/5 rounded-lg p-4 border border-border">
-                    <div className="flex items-start gap-2 mb-2">
-                      <img 
-                        src="/images/testimonials/fernanda.jpg" 
-                        alt="Fernanda Berdéde"
-                        className="w-8 h-8 rounded-full object-cover border-2 border-[#FF6B35] flex-shrink-0"
-                      />
-                      <div className="flex-1">
-                        <p className="text-sm font-semibold">Fernanda Berdéde</p>
-                        <p className="text-xs text-muted-foreground italic mt-1">
-                          "Periodização científica trouxe constância e direção. Sei exatamente o que fazer."
-                        </p>
-                        <a 
-                          href="https://www.instagram.com/fernandaberdede/" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 mt-1 transition-colors"
-                        >
-                          🔗 @fernandaberdede
-                        </a>
-                      </div>
-                    </div>
+                    <img 
+                      src="/images/testimonials/fernanda.jpg" 
+                      alt="Fernanda Berdéde"
+                      className="w-full h-48 object-cover rounded-lg border-2 border-[#FF6B35] mb-3"
+                    />
+                    <p className="text-sm font-semibold mb-1">Fernanda Berdéde</p>
+                    <p className="text-xs text-muted-foreground italic mb-2">
+                      "Periodização científica trouxe constância e direção. Sei exatamente o que fazer."
+                    </p>
+                    <a 
+                      href="https://www.instagram.com/fernandaberdede/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 transition-colors"
+                    >
+                      🔗 @fernandaberdede
+                    </a>
                   </div>
                   
                   <div className="bg-accent/5 rounded-lg p-4 border border-border">
-                    <div className="flex items-start gap-2 mb-2">
-                      <img 
-                        src="/images/testimonials/dariane.jpg" 
-                        alt="Dariane Vieira"
-                        className="w-8 h-8 rounded-full object-cover border-2 border-[#FF6B35] flex-shrink-0"
-                      />
-                      <div className="flex-1">
-                        <p className="text-sm font-semibold">Dariane Vieira</p>
-                        <p className="text-xs text-muted-foreground italic mt-1">
-                          "Treino virou cuidado com saúde física e mental. Mais disposição e confiança."
-                        </p>
-                        <a 
-                          href="https://www.instagram.com/dari_vieira/" 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 mt-1 transition-colors"
-                        >
-                          🔗 @dari_vieira
-                        </a>
-                      </div>
-                    </div>
+                    <img 
+                      src="/images/testimonials/dariane.jpg" 
+                      alt="Dariane Vieira"
+                      className="w-full h-48 object-cover rounded-lg border-2 border-[#FF6B35] mb-3"
+                    />
+                    <p className="text-sm font-semibold mb-1">Dariane Vieira</p>
+                    <p className="text-xs text-muted-foreground italic mb-2">
+                      "Treino virou cuidado com saúde física e mental. Mais disposição e confiança."
+                    </p>
+                    <a 
+                      href="https://www.instagram.com/dari_vieira/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 transition-colors"
+                    >
+                      🔗 @dari_vieira
+                    </a>
                   </div>
                 </div>
                 

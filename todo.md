@@ -120,3 +120,7 @@
 ## Fotos Reais nos Depoimentos
 - [x] Copiar fotos dos usuários para /client/public/images/testimonials/
 - [x] Substituir emojis por fotos reais (Rafael, Dariane, Fernanda)
+
+## Ajuste de Layout - Fotos dos Depoimentos
+- [x] Mudar fotos de circular para formato vertical retangular
+- [x] Centralizar fotos e manter aspecto original das imagens
