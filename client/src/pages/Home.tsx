@@ -382,7 +382,7 @@ export default function Home() {
                   result: 'Treino controlado com hérnias de disco',
                   quote: 'Parei de repetir estímulos, evoluí, exames melhoraram. Treino essencial para qualidade de vida.',
                   instagram: 'https://www.instagram.com/rafaelmathias__/',
-                  avatar: '🦸',
+                  photo: '/images/testimonials/rafael.jpg',
                 },
               ].map((testimonial, index) => (
                 <motion.div
@@ -393,9 +393,17 @@ export default function Home() {
                   className="bg-accent/5 rounded-xl p-6 border border-border hover:border-[#FF6B35]/30 transition-colors"
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
-                      {testimonial.avatar}
-                    </div>
+                    {testimonial.photo ? (
+                      <img 
+                        src={testimonial.photo} 
+                        alt={testimonial.name}
+                        className="w-12 h-12 rounded-full object-cover border-2 border-[#FF6B35]"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
+                        {testimonial.avatar}
+                      </div>
+                    )}
                     <div className="flex-1">
                       <h3 className="font-semibold text-lg">{testimonial.name}</h3>
                       <p className="text-sm text-[#FF6B35] font-medium">{testimonial.result}</p>

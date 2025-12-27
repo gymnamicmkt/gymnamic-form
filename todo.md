@@ -116,3 +116,7 @@
 
 ## Ajuste de Urgência - Cronômetro
 - [x] Reduzir cronômetro da oferta final de 5 minutos para 3 minutos
+
+## Fotos Reais nos Depoimentos
+- [x] Copiar fotos dos usuários para /client/public/images/testimonials/
+- [x] Substituir emojis por fotos reais (Rafael, Dariane, Fernanda)

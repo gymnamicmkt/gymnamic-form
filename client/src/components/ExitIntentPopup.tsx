@@ -49,9 +49,11 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
                 <div className="space-y-3 mb-6">
                   <div className="bg-accent/5 rounded-lg p-4 border border-border">
                     <div className="flex items-start gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-sm flex-shrink-0">
-                        💪
-                      </div>
+                      <img 
+                        src="/images/testimonials/fernanda.jpg" 
+                        alt="Fernanda Berdéde"
+                        className="w-8 h-8 rounded-full object-cover border-2 border-[#FF6B35] flex-shrink-0"
+                      />
                       <div className="flex-1">
                         <p className="text-sm font-semibold">Fernanda Berdéde</p>
                         <p className="text-xs text-muted-foreground italic mt-1">
@@ -71,9 +73,11 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
                   
                   <div className="bg-accent/5 rounded-lg p-4 border border-border">
                     <div className="flex items-start gap-2 mb-2">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-sm flex-shrink-0">
-                        ✨
-                      </div>
+                      <img 
+                        src="/images/testimonials/dariane.jpg" 
+                        alt="Dariane Vieira"
+                        className="w-8 h-8 rounded-full object-cover border-2 border-[#FF6B35] flex-shrink-0"
+                      />
                       <div className="flex-1">
                         <p className="text-sm font-semibold">Dariane Vieira</p>
                         <p className="text-xs text-muted-foreground italic mt-1">
