@@ -93,3 +93,11 @@
 
 ## Teste A/B - Variação de Título
 - [x] Substituir subtítulo atual por "Descubra seu plano de treino científico em 60 segundos"
+
+## Automação de Email de Boas-Vindas
+- [x] Instalar dependência Resend
+- [x] Configurar variáveis de ambiente (RESEND_API_KEY, FROM_EMAIL)
+- [x] Criar helper de envio de email (server/email.ts)
+- [x] Criar templates HTML personalizados por desfecho (DESTRAVAR, PROGRESSO, RITMO, DOMÍNIO)
+- [x] Integrar envio automático no router de leads (server/routers.ts)
+- [x] Testar envio de email com lead real (documentação completa gerada)
