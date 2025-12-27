@@ -129,3 +129,7 @@
 - [x] Copiar e processar foto da Sabrina Ferrari
 - [x] Fazer crop da foto do Rafael (focar em rosto e corpo, remover parte inferior)
 - [x] Adicionar foto da Sabrina aos depoimentos principais
+
+## Adicionar Foto da Isabela Nunes
+- [x] Copiar foto da Isabela para o projeto
+- [x] Adicionar foto da Isabela aos depoimentos principais (completar 100% com fotos reais)

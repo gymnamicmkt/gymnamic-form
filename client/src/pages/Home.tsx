@@ -375,7 +375,7 @@ export default function Home() {
                   quote: 'Rotina corrida, treino à noite. Troco exercícios quando a academia está cheia. Me sinto mais segura com as orientações.',
                   timeframe: 'em 1 ano',
                   instagram: 'https://www.instagram.com/isa.bela.nunes/',
-                  avatar: '🔥',
+                  photo: '/images/testimonials/isabela.jpg',
                 },
                 {
                   name: 'Rafael Mathias',
@@ -403,7 +403,7 @@ export default function Home() {
                   ) : (
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
-                        {testimonial.avatar}
+                        {('avatar' in testimonial ? testimonial.avatar : '👤') as string}
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-lg">{testimonial.name}</h3>
