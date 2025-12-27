@@ -360,39 +360,29 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               {[
                 {
-                  name: 'Rafael Costa',
-                  age: 28,
-                  result: '+8kg de massa muscular',
-                  quote: 'Finalmente consegui sair do platô. O sistema de progressão de cargas é muito inteligente e os treinos se adaptam quando a academia está lotada. Melhor investimento que fiz!',
-                  timeframe: 'em 4 meses',
-                  avatar: '💪',
+                  name: 'Sabrina Ferrari',
+                  result: 'Criou hábito e transformou o corpo',
+                  quote: 'Não gostava de academia. Hoje treinar é parte da minha vida. Reduzi gordura, ganhei força e resistência.',
+                  instagram: 'https://www.instagram.com/saaaferrari/',
+                  avatar: '💜',
                 },
                 {
-                  name: 'Mariana Silva',
-                  age: 32,
-                  result: '-12kg e definição visível',
-                  quote: 'Treino há anos mas nunca tinha visto resultado tão rápido. A periodização científica faz TODA diferença. Agora sei exatamente o que fazer em cada treino.',
-                  timeframe: 'em 5 meses',
+                  name: 'Isabela Nunes',
+                  result: '-20kg em 1 ano',
+                  quote: 'Rotina corrida, treino à noite. Troco exercícios quando a academia está cheia. Me sinto mais segura com as orientações.',
+                  timeframe: 'em 1 ano',
+                  instagram: 'https://www.instagram.com/isa.bela.nunes/',
                   avatar: '🔥',
                 },
                 {
-                  name: 'Lucas Mendes',
-                  age: 25,
-                  result: 'Criou hábito de treinar 4x/semana',
-                  quote: 'Sempre desistia depois de 2 meses. Com o Gymnamic consegui manter a consistência porque o app torna tudo mais simples e motivador. Já são 6 meses sem falhar!',
-                  timeframe: 'em 6 meses',
-                  avatar: '🎯',
-                },
-                {
-                  name: 'Juliana Oliveira',
-                  age: 29,
-                  result: '+40% de força em todos os exercícios',
-                  quote: 'Os testes de carga máxima e o acompanhamento automático me fizeram evoluir muito mais rápido. Agora treino com confiança e vejo progresso real a cada semana.',
-                  timeframe: 'em 3 meses',
-                  avatar: '⚡',
+                  name: 'Rafael Mathias',
+                  result: 'Treino controlado com hérnias de disco',
+                  quote: 'Parei de repetir estímulos, evoluí, exames melhoraram. Treino essencial para qualidade de vida.',
+                  instagram: 'https://www.instagram.com/rafaelmathias__/',
+                  avatar: '🦸',
                 },
               ].map((testimonial, index) => (
                 <motion.div
@@ -406,13 +396,23 @@ export default function Home() {
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-2xl">
                       {testimonial.avatar}
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">{testimonial.name}, {testimonial.age}</h3>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-lg">{testimonial.name}</h3>
                       <p className="text-sm text-[#FF6B35] font-medium">{testimonial.result}</p>
                     </div>
                   </div>
                   <p className="text-muted-foreground italic mb-3">"{testimonial.quote}"</p>
-                  <p className="text-xs text-muted-foreground font-medium">{testimonial.timeframe}</p>
+                  {testimonial.timeframe && (
+                    <p className="text-xs text-muted-foreground font-medium mb-2">{testimonial.timeframe}</p>
+                  )}
+                  <a 
+                    href={testimonial.instagram} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium flex items-center gap-1 transition-colors"
+                  >
+                    🔗 Instagram: @{testimonial.instagram.split('/').filter(Boolean).pop()}
+                  </a>
                 </motion.div>
               ))}
             </div>

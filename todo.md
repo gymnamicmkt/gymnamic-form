@@ -108,3 +108,8 @@
 ## Branding - Logo Gymnamic
 - [x] Copiar logo laranja para /client/public/images/
 - [x] Substituir ProgressRing pelo logo do Gymnamic no formulário
+
+## Atualização de Depoimentos (Prova Social)
+- [x] Substituir 4 depoimentos atuais por 3 novos (Sabrina, Isabela, Rafael)
+- [x] Criar 2 depoimentos extras para exit-intent (Fernanda, Dariane)
+- [x] Adicionar CTA "Tenha resultados também!" no exit-intent

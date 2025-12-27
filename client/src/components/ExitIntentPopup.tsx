@@ -40,11 +40,59 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
               </button>
 
               {/* Content */}
-              <div className="text-center pt-2">
-                <h3 className="text-xl font-bold mb-2">
+              <div className="pt-2">
+                <h3 className="text-xl font-bold mb-4 text-center">
                   Espera! 🎁
                 </h3>
-                <p className="text-base text-foreground/80 mb-6">
+                
+                {/* Depoimentos curtos */}
+                <div className="space-y-3 mb-6">
+                  <div className="bg-accent/5 rounded-lg p-4 border border-border">
+                    <div className="flex items-start gap-2 mb-2">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-sm flex-shrink-0">
+                        💪
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold">Fernanda Berdéde</p>
+                        <p className="text-xs text-muted-foreground italic mt-1">
+                          "Periodização científica trouxe constância e direção. Sei exatamente o que fazer."
+                        </p>
+                        <a 
+                          href="https://www.instagram.com/fernandaberdede/" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 mt-1 transition-colors"
+                        >
+                          🔗 @fernandaberdede
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-accent/5 rounded-lg p-4 border border-border">
+                    <div className="flex items-start gap-2 mb-2">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B35] to-[#FFB84D] flex items-center justify-center text-sm flex-shrink-0">
+                        ✨
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold">Dariane Vieira</p>
+                        <p className="text-xs text-muted-foreground italic mt-1">
+                          "Treino virou cuidado com saúde física e mental. Mais disposição e confiança."
+                        </p>
+                        <a 
+                          href="https://www.instagram.com/dari_vieira/" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-xs text-[#FF6B35] hover:text-[#FF8E53] font-medium inline-flex items-center gap-1 mt-1 transition-colors"
+                        >
+                          🔗 @dari_vieira
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <p className="text-sm text-center text-foreground/80 mb-6">
                   Você está a um clique de treinar com método científico por <strong>R$ 9,90/mês</strong>.
                 </p>
 
@@ -55,7 +103,7 @@ export function ExitIntentPopup({ show, onClose, onAccept }: ExitIntentPopupProp
                     onClick={onAccept}
                     className="w-full bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold"
                   >
-                    Garantir minha vaga
+                    Tenha resultados também!
                   </Button>
                   <button
                     onClick={onClose}
