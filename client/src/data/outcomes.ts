@@ -69,7 +69,7 @@ Ele cria seu treino científico completo, baseado em periodização validada, co
 Não é um app genérico. É um método estruturado que funciona mesmo quando a academia está cheia — porque você pode trocar exercícios em 2 segundos sem perder o treino.
 
 E o melhor: ele registra tudo. Você vê sua evolução real, treino a treino.`,
-    cta: 'Ativar meu treino científico agora',
+    cta: 'Gerar meu treino agora!',
   },
 
   estagnado: {
@@ -144,6 +144,6 @@ Você tem controle total das cargas, com testes de carga máxima e cálculo auto
 E quando a máquina está ocupada? Você troca o exercício em 2 segundos, mantém a intensidade e não perde o treino.
 
 O app registra tudo e te mostra sua evolução real. Você domina seu treino — não fica no escuro.`,
-    cta: 'Ativar meu treino científico agora',
+    cta: 'Gerar meu treino agora!',
   },
 };

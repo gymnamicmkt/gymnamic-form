@@ -3,9 +3,9 @@ import { Question, QuestionId } from '@/types/form';
 export const questions: Record<QuestionId, Question> = {
   q1: {
     id: 'q1',
-    text: 'Primeiro, como podemos te chamar?',
+    text: 'Primeiro, qual seu nome e sobrenome?',
     type: 'text',
-    placeholder: 'Seu primeiro nome',
+    placeholder: 'Seu nome completo',
     nextQuestion: () => 'q2',
   },
   
@@ -287,7 +287,7 @@ export const questions: Record<QuestionId, Question> = {
   q11: {
     id: 'q11',
     text: 'E qual seu WhatsApp?',
-    subtitle: 'Temos um time com atendimento humanizado para te guiar!',
+    subtitle: 'Temos um time com atendimento humanizado para te guiar!\n\n🔒 Privacidade garantida: seu WhatsApp e e-mail serão usados apenas para comunicação e suporte do Gymnamic, em conformidade com a LGPD (Lei nº 13.709/2018). Você pode solicitar a exclusão dos dados a qualquer momento.',
     type: 'text',
     placeholder: '(42) 99999-9999',
     nextQuestion: () => 'testimonials',
@@ -302,6 +302,12 @@ export const questions: Record<QuestionId, Question> = {
   
   final: {
     id: 'final',
+    text: '',
+    type: 'single',
+  },
+  
+  video: {
+    id: 'video',
     text: '',
     type: 'single',
   },

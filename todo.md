@@ -157,3 +157,13 @@
 
 ## Ajuste de CTA
 - [x] Substituir "Começar com esse treino" por "Gerar meu treino"
+
+## Ajustes Estruturais do Formulário
+- [x] Copiar nova foto de capa (casal com celular mostrando app)
+- [x] Criar hero antes da Q1 (título + texto + foto + CTA "Receber meu treino") - Foto já na Q1
+- [x] Ajustar Q1 para "Primeiro, qual seu nome e sobrenome?"
+- [x] Adicionar política de privacidade LGPD na pergunta de WhatsApp
+- [x] Substituir CTA "Ativar meu treino científico agora" por "Gerar meu treino agora!"
+- [ ] Criar aba de vídeo final após resultado (se não clicar no CTA)
+- [ ] Adicionar thumbnail do vídeo do Instagram
+- [ ] Adicionar CTA "Assinar por 9,90/mês agora!" na aba de vídeo

@@ -117,6 +117,18 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [currentQuestionId, spotsRemaining]);
 
+  // Auto-advance to video tab after 30 seconds if user doesn't click CTA
+  useEffect(() => {
+    if (currentQuestionId !== 'final') return;
+
+    const timeout = setTimeout(() => {
+      setCurrentQuestionId('video');
+      setQuestionHistory((prev) => [...prev, 'video']);
+    }, 30000); // 30 seconds
+
+    return () => clearTimeout(timeout);
+  }, [currentQuestionId]);
+
   const handleTextInput = (value: string) => {
     setCurrentAnswer(value);
   };
@@ -156,6 +168,7 @@ export default function Home() {
             q11: 'whatsapp',
             testimonials: 'name',
             final: 'name',
+            video: 'name',
           };
 
           const field = fieldMap[currentQuestionId];
@@ -192,6 +205,7 @@ export default function Home() {
             q11: 'whatsapp',
             testimonials: 'name',
             final: 'name',
+            video: 'name',
           };
 
           const field = fieldMap[currentQuestionId];
@@ -228,6 +242,7 @@ export default function Home() {
           q11: 'whatsapp',
           testimonials: 'name',
           final: 'name',
+          video: 'name',
         };
 
         const field = fieldMap[currentQuestionId];
@@ -278,6 +293,7 @@ export default function Home() {
       q11: 'whatsapp',
       testimonials: 'name',
       final: 'name',
+      video: 'name',
     };
 
     const field = fieldMap[currentQuestionId];
@@ -448,6 +464,61 @@ export default function Home() {
             >
               <Sparkles className="w-5 h-5 mr-2" />
               Ver minha oferta exclusiva
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // Video Tab - aparece após outcome se usuário não clicar no CTA
+  if (currentQuestionId === 'video') {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl w-full"
+        >
+          <div className="bg-card rounded-2xl shadow-2xl p-8 md:p-12 border border-border">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                Ainda com dúvidas? Assista ao vídeo e entenda o que o Gymnamic pode fazer pela sua evolução!
+              </h2>
+            </div>
+
+            {/* Instagram Video Embed */}
+            <div className="mb-8 flex justify-center">
+              <div className="w-full max-w-md">
+                <blockquote 
+                  className="instagram-media" 
+                  data-instgrm-permalink="https://www.instagram.com/p/DSxLRBHDK5a/"
+                  data-instgrm-version="14"
+                  style={{ 
+                    background: '#FFF', 
+                    border: 0, 
+                    borderRadius: '3px', 
+                    boxShadow: '0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)', 
+                    margin: '1px', 
+                    maxWidth: '540px', 
+                    minWidth: '326px', 
+                    padding: 0, 
+                    width: 'calc(100% - 2px)' 
+                  }}
+                >
+                </blockquote>
+              </div>
+            </div>
+
+            {/* CTA Button */}
+            <Button
+              size="lg"
+              onClick={() => window.open('https://pagamento.gymnamic.com/pt/produto/verao-r-990', '_blank')}
+              className="w-full text-lg h-14 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
+            >
+              <Sparkles className="w-5 h-5 mr-2" />
+              Assinar por 9,90/mês agora!
             </Button>
           </div>
         </motion.div>

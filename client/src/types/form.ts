@@ -31,7 +31,8 @@ export type QuestionId =
   | 'q10'
   | 'q11'
   | 'testimonials'
-  | 'final';
+  | 'final'
+  | 'video';
 
 export interface MicroCopy {
   condition: string;
