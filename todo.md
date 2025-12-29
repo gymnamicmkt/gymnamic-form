@@ -189,3 +189,7 @@
 - [x] Substituir imagem do vídeo por VIDEO INSTA
 - [x] Atualizar link do vídeo para https://www.instagram.com/p/DSxLRBHDK5a/
 - [x] Implementar detecção de intenção de saída (múltiplos cliques, 3 scrolls, timeout 3min)
+
+## Ajuste Final de Timeout
+- [x] Reduzir timeout de 3 minutos para 1 minuto e 15 segundos (75 segundos)
+- [x] Remover detecção de scroll (eliminar useEffect de scrollsToBottom)

@@ -28,7 +28,6 @@ export default function Home() {
   const [spotsRemaining, setSpotsRemaining] = useState(47); // Vagas restantes
   const [showExitPopup, setShowExitPopup] = useState(false);
   const [clicksOutsideCTA, setClicksOutsideCTA] = useState(0);
-  const [scrollsToBottom, setScrollsToBottom] = useState(0);
 
   const currentQuestion = questions[currentQuestionId];
   const totalQuestions = 11;
@@ -119,14 +118,14 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [currentQuestionId, spotsRemaining]);
 
-  // Timeout automático: após 3 minutos na página final, avançar para vídeo
+  // Timeout automático: após 1 minuto e 15 segundos na página final, avançar para vídeo
   useEffect(() => {
     if (currentQuestionId !== 'final') return;
 
     const timeout = setTimeout(() => {
       setCurrentQuestionId('video');
       setQuestionHistory((prev) => [...prev, 'video']);
-    }, 180000); // 3 minutes (180 seconds)
+    }, 75000); // 1 minute and 15 seconds (75 seconds)
 
     return () => clearTimeout(timeout);
   }, [currentQuestionId]);
@@ -155,36 +154,7 @@ export default function Home() {
     return () => document.removeEventListener('click', handleClick);
   }, [currentQuestionId]);
 
-  // Detecção de intenção de saída: scrolls até o fim
-  useEffect(() => {
-    if (currentQuestionId !== 'final') return;
 
-    let lastScrollTop = 0;
-
-    const handleScroll = () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight;
-      const clientHeight = document.documentElement.clientHeight;
-
-      // Verificar se chegou ao fim da página (com margem de 50px)
-      if (scrollTop + clientHeight >= scrollHeight - 50 && scrollTop > lastScrollTop) {
-        setScrollsToBottom((prev) => {
-          const newCount = prev + 1;
-          if (newCount >= 3) {
-            // Após 3 scrolls até o fim, mostrar vídeo
-            setCurrentQuestionId('video');
-            setQuestionHistory((prev) => [...prev, 'video']);
-          }
-          return newCount;
-        });
-      }
-
-      lastScrollTop = scrollTop;
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentQuestionId]);
 
   const handleTextInput = (value: string) => {
     setCurrentAnswer(value);
