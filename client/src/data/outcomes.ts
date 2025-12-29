@@ -119,7 +119,7 @@ Academia cheia? Troca o exercício em 2 segundos. Perdeu um dia? O treino se aju
 E tem mais: ele usa periodização científica, então você vê resultado rápido — e resultado é o que te mantém voltando.
 
 O app registra tudo, te mostra sua evolução e te lembra: você está progredindo. Mesmo nos dias difíceis.`,
-    cta: 'Começar com esse treino',
+    cta: 'Gerar meu treino',
   },
 
   avancado: {

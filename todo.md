@@ -154,3 +154,6 @@
 - [x] Mover foto de capa para aparecer na Pergunta 1
 -- [x] Remover botão "Entender melhor o plano" da página final
 - [x] Remover botão "Falar no WhatsApp" da página finala p\u00e1gina final
+
+## Ajuste de CTA
+- [x] Substituir "Começar com esse treino" por "Gerar meu treino"
