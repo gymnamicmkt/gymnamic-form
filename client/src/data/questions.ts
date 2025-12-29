@@ -286,7 +286,8 @@ export const questions: Record<QuestionId, Question> = {
   
   q11: {
     id: 'q11',
-    text: 'E qual o seu WhatsApp? (para enviarmos o acesso)',
+    text: 'E qual seu WhatsApp?',
+    subtitle: 'Temos um time com atendimento humanizado para te guiar!',
     type: 'text',
     placeholder: '(42) 99999-9999',
     nextQuestion: () => 'testimonials',

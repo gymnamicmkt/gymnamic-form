@@ -353,10 +353,10 @@ export default function Home() {
           <div className="bg-card rounded-2xl shadow-2xl p-8 md:p-12 border border-border">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Veja os resultados de quem optou pelo <span className="text-[#FF6B35]">mesmo plano</span> oferecido para você
+                Pessoas com perfis parecidos com o seu escolheram treinar assim
               </h2>
               <p className="text-lg text-muted-foreground">
-                Pessoas reais, resultados reais com o Gymnamic
+                Resultados reais de quem usa o Gymnamic
               </p>
             </div>
 
@@ -530,11 +530,14 @@ export default function Home() {
               transition={{ delay: 0.6 }}
               className="text-center mb-6"
             >
-              <p className="text-lg text-foreground/90 leading-relaxed mb-4">
-                Você pode já fazer o seu próximo treino com base científica e 100% de acordo com seu corpo e seu objetivo.
+              <p className="text-lg font-semibold text-foreground mb-3">
+                Com base nas suas respostas, fica claro: você não precisa tentar mais — precisa treinar certo.
+              </p>
+              <p className="text-base text-foreground/90 leading-relaxed mb-3">
+                Você já pode fazer seu próximo treino com base científica, adaptado ao seu corpo, rotina e objetivo.
               </p>
               <p className="text-base text-foreground/80 leading-relaxed">
-                Liberamos o acesso ao Gymnamic por um valor simbólico, muito abaixo do que esse tipo de planejamento custa fora de um app.
+                Liberamos o acesso ao Gymnamic por um investimento mínimo — muito abaixo do que um planejamento científico custa fora de um app.
               </p>
             </motion.div>
 
@@ -548,12 +551,11 @@ export default function Home() {
               <div className="text-center">
                 <p className="text-sm text-muted-foreground mb-2">🔥 OFERTA EXCLUSIVA DE VERÃO</p>
                 <div className="flex items-center justify-center gap-3 mb-2">
-                  <span className="text-2xl text-muted-foreground line-through">R$ 49,90</span>
                   <span className="text-4xl font-bold text-[#FF6B35]">R$ 9,90/mês</span>
                 </div>
-                <div className="inline-block bg-[#FF6B35] text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">
-                  Mais de 80% de desconto!
-                </div>
+                <p className="text-sm text-muted-foreground mb-3">
+                  no plano anual <span className="line-through">de R$ 49,90</span>
+                </p>
                 
                 {/* Countdown Timer */}
                 <div className="bg-[#FF6B35]/20 rounded-lg p-3 mb-3 border border-[#FF6B35]/40">
@@ -571,10 +573,7 @@ export default function Home() {
                     ⚠️ Apenas <span className="text-lg">{spotsRemaining}</span> vagas restantes!
                   </p>
                 </div>
-                
-                <p className="text-foreground font-medium">
-                  🎯 Meter o shape em 2026 nunca foi tão acessível!
-                </p>
+
               </div>
             </motion.div>
 
@@ -588,23 +587,7 @@ export default function Home() {
                 {outcome.cta}
               </Button>
 
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => window.open('https://gymnamic.com.br/como-funciona/', '_blank')}
-                className="w-full text-lg h-14 border-2"
-              >
-                <Smartphone className="w-5 h-5 mr-2" />
-                Entender melhor o plano
-              </Button>
 
-              <button
-                onClick={() => window.open('https://wa.me/5542999764056?text=*Ol%C3%A1%2C%20quero%20entender%20melhor%20sobre%20o%20Gymnamic!*', '_blank')}
-                className="w-full text-center text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center gap-2 py-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Falar no WhatsApp
-              </button>
             </div>
 
             {/* FAQ Section */}
@@ -740,6 +723,22 @@ export default function Home() {
                   </div>
                 </div>
 
+                {/* Hero Image - Apenas na Q1 */}
+                {currentQuestionId === 'q1' && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5 }}
+                    className="mb-8 rounded-xl overflow-hidden"
+                  >
+                    <img
+                      src="/images/hero-cover.jpg"
+                      alt="Gymnamic - O treino que vicia"
+                      className="w-full h-auto object-cover"
+                    />
+                  </motion.div>
+                )}
+
                 {/* Question */}
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -749,9 +748,14 @@ export default function Home() {
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <h2 className="text-2xl md:text-3xl font-bold mb-6 text-foreground">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-2 text-foreground">
                       {getQuestionText()}
                     </h2>
+                    {currentQuestion.subtitle && (
+                      <p className="text-sm md:text-base text-muted-foreground mb-6">
+                        {currentQuestion.subtitle}
+                      </p>
+                    )}
 
                     {/* Text/Email Input */}
                     {(currentQuestion.type === 'text' || currentQuestion.type === 'email') && (
@@ -840,14 +844,13 @@ export default function Home() {
             >
               <div className="mb-6">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
-                  Descubra seu plano de treino{' '}
+                  Descubra por que seu treino{' '}
                   <span className="bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] bg-clip-text text-transparent">
-                    científico
-                  </span>{' '}
-                  em 60 segundos
+                    não está te fazendo evoluir
+                  </span>
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground">
-                  Descubra seu plano de treino científico em 60 segundos.
+                <p className="text-lg md:text-xl text-muted-foreground mb-4">
+                  Se você chegou aqui, é porque sabe que seus treinos precisam evoluir. A maneira de obter resultados reais e rápidos é com o planejamento de treinos científicos! Quer apostar?
                 </p>
               </div>
 

@@ -138,3 +138,19 @@
 - [x] Adicionar Fernanda Berdéde aos depoimentos principais (após Rafael)
 - [x] Ajustar crop da foto da Isabela (remover parte inferior)
 - [x] Substituir imagem de capa pela nova foto da academia com logo Gymnamic
+
+## Ajustes Finos de Growth e UX Writing
+- [x] Substituir título por "Descubra por que seu treino não está te fazendo evoluir"
+- [x] Atualizar subtítulo com "Quer apostar?"
+- [x] Ajustar Pergunta 11 WhatsApp ("E qual seu WhatsApp?")
+- [x] Remover botão "Continuar" (avanço automático após micro-texto) - Já implementado
+- [x] Atualizar texto antes da oferta (peso estratégico)
+- [x] Ajustar oferta com desconto discreto (R$ 9,90/mês)
+- [x] Adicionar FAQ "O Gymnamic tem vídeos dos exercícios?" - Já implementada
+- [x] Atualizar título de depoimentos para "Pessoas com perfis parecidos com o seu escolheram treinar assim"
+
+## Ajustes Finais de Foto e Bot\u00f5es
+- [x] Trocar foto de capa pela nova imagem do casal na academia
+- [x] Mover foto de capa para aparecer na Pergunta 1
+-- [x] Remover botão "Entender melhor o plano" da página final
+- [x] Remover botão "Falar no WhatsApp" da página finala p\u00e1gina final

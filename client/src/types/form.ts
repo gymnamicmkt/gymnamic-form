@@ -42,6 +42,7 @@ export interface MicroCopy {
 export interface Question {
   id: QuestionId;
   text: string;
+  subtitle?: string;
   type: 'text' | 'email' | 'single' | 'multiple';
   placeholder?: string;
   options?: string[];
