@@ -27,6 +27,8 @@ export default function Home() {
   const [offerTimeRemaining, setOfferTimeRemaining] = useState(3 * 60); // 3 minutos
   const [spotsRemaining, setSpotsRemaining] = useState(47); // Vagas restantes
   const [showExitPopup, setShowExitPopup] = useState(false);
+  const [clicksOutsideCTA, setClicksOutsideCTA] = useState(0);
+  const [scrollsToBottom, setScrollsToBottom] = useState(0);
 
   const currentQuestion = questions[currentQuestionId];
   const totalQuestions = 11;
@@ -117,16 +119,71 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [currentQuestionId, spotsRemaining]);
 
-  // Auto-advance to video tab after 30 seconds if user doesn't click CTA
+  // Timeout automático: após 3 minutos na página final, avançar para vídeo
   useEffect(() => {
     if (currentQuestionId !== 'final') return;
 
     const timeout = setTimeout(() => {
       setCurrentQuestionId('video');
       setQuestionHistory((prev) => [...prev, 'video']);
-    }, 30000); // 30 seconds
+    }, 180000); // 3 minutes (180 seconds)
 
     return () => clearTimeout(timeout);
+  }, [currentQuestionId]);
+
+  // Detecção de intenção de saída: cliques fora do CTA
+  useEffect(() => {
+    if (currentQuestionId !== 'final') return;
+
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      // Verificar se o clique foi fora do botão CTA
+      if (!target.closest('button') || !target.closest('button')?.textContent?.includes('Gerar meu treino')) {
+        setClicksOutsideCTA((prev) => {
+          const newCount = prev + 1;
+          if (newCount >= 5) {
+            // Após 5 cliques fora do CTA, mostrar vídeo
+            setCurrentQuestionId('video');
+            setQuestionHistory((prev) => [...prev, 'video']);
+          }
+          return newCount;
+        });
+      }
+    };
+
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [currentQuestionId]);
+
+  // Detecção de intenção de saída: scrolls até o fim
+  useEffect(() => {
+    if (currentQuestionId !== 'final') return;
+
+    let lastScrollTop = 0;
+
+    const handleScroll = () => {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const clientHeight = document.documentElement.clientHeight;
+
+      // Verificar se chegou ao fim da página (com margem de 50px)
+      if (scrollTop + clientHeight >= scrollHeight - 50 && scrollTop > lastScrollTop) {
+        setScrollsToBottom((prev) => {
+          const newCount = prev + 1;
+          if (newCount >= 3) {
+            // Após 3 scrolls até o fim, mostrar vídeo
+            setCurrentQuestionId('video');
+            setQuestionHistory((prev) => [...prev, 'video']);
+          }
+          return newCount;
+        });
+      }
+
+      lastScrollTop = scrollTop;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [currentQuestionId]);
 
   const handleTextInput = (value: string) => {
@@ -398,8 +455,7 @@ export default function Home() {
                   }}
                   className="w-full lg:w-auto text-lg h-14 px-8 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
                 >
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Começar diagnóstico
+                  Iniciar
                 </Button>
               </motion.div>
 
@@ -411,18 +467,11 @@ export default function Home() {
                 className="order-2 lg:order-2"
               >
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                  <a 
-                    href="https://www.instagram.com/p/DSur2k-AO6E/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="block cursor-pointer hover:opacity-95 transition-opacity"
-                  >
-                    <img
-                      src="/images/instagram-video-cover.jpg"
-                      alt="Entenda como o app funciona"
-                      className="w-full h-auto object-cover"
-                    />
-                  </a>
+                  <img
+                    src="/images/capa-inicio.jpg"
+                    alt="Treinos Científicos - 2026 Começa Agora"
+                    className="w-full h-auto object-cover"
+                  />
                 </div>
               </motion.div>
 
@@ -565,27 +614,20 @@ export default function Home() {
               </h2>
             </div>
 
-            {/* Instagram Video Embed */}
+            {/* Instagram Video Image - Clickable */}
             <div className="mb-8 flex justify-center">
-              <div className="w-full max-w-md">
-                <blockquote 
-                  className="instagram-media" 
-                  data-instgrm-permalink="https://www.instagram.com/p/DSxLRBHDK5a/"
-                  data-instgrm-version="14"
-                  style={{ 
-                    background: '#FFF', 
-                    border: 0, 
-                    borderRadius: '3px', 
-                    boxShadow: '0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)', 
-                    margin: '1px', 
-                    maxWidth: '540px', 
-                    minWidth: '326px', 
-                    padding: 0, 
-                    width: 'calc(100% - 2px)' 
-                  }}
-                >
-                </blockquote>
-              </div>
+              <a 
+                href="https://www.instagram.com/p/DSxLRBHDK5a/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block cursor-pointer hover:opacity-95 transition-opacity rounded-2xl overflow-hidden shadow-2xl"
+              >
+                <img
+                  src="/images/video-insta.jpg"
+                  alt="Entenda como o app funciona"
+                  className="w-full h-auto object-cover"
+                />
+              </a>
             </div>
 
             {/* CTA Button */}

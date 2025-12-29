@@ -178,3 +178,14 @@
 - [x] Adicionar título, subtítulo, imagem e botão CTA na tela de boas-vindas
 - [x] Tornar imagem clicável redirecionando para https://www.instagram.com/p/DSur2k-AO6E/
 - [x] Remover imagem hero da Q1 (mover para tela de boas-vindas)
+
+## Ajustes Finais de Fluxo e Imagens
+- [x] Copiar CAPA INICIO (mulher com óculos) para /client/public/images/
+- [x] Copiar VIDEO INSTA (celular com play) para /client/public/images/
+- [x] Substituir imagem da tela de boas-vindas por CAPA INICIO
+- [x] Remover link da imagem na tela de boas-vindas
+- [x] Mudar botão CTA de "Começar diagnóstico" para "Iniciar"
+- [x] Mover página de vídeo para DEPOIS da página final (outcome)
+- [x] Substituir imagem do vídeo por VIDEO INSTA
+- [x] Atualizar link do vídeo para https://www.instagram.com/p/DSxLRBHDK5a/
+- [x] Implementar detecção de intenção de saída (múltiplos cliques, 3 scrolls, timeout 3min)
