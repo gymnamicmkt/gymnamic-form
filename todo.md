@@ -164,6 +164,10 @@
 - [x] Ajustar Q1 para "Primeiro, qual seu nome e sobrenome?"
 - [x] Adicionar política de privacidade LGPD na pergunta de WhatsApp
 - [x] Substituir CTA "Ativar meu treino científico agora" por "Gerar meu treino agora!"
-- [ ] Criar aba de vídeo final após resultado (se não clicar no CTA)
-- [ ] Adicionar thumbnail do vídeo do Instagram
-- [ ] Adicionar CTA "Assinar por 9,90/mês agora!" na aba de vídeo
+- [x] Criar aba de vídeo final após resultado (se não clicar no CTA)
+- [x] Adicionar embed do vídeo do Instagram
+- [x] Adicionar CTA "Assinar por 9,90/mês agora!" na aba de vídeo
+
+## Ajustes de LGPD e Link na Imagem Hero
+- [x] Adicionar texto LGPD pequeno no rodapé da pergunta 11 (WhatsApp)
+- [x] Tornar imagem hero clicável redirecionando para https://www.instagram.com/p/DSur2k-AO6E/

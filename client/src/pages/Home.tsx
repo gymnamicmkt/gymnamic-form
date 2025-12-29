@@ -802,11 +802,18 @@ export default function Home() {
                     transition={{ duration: 0.5 }}
                     className="mb-8 rounded-xl overflow-hidden"
                   >
-                    <img
-                      src="/images/hero-cover.jpg"
-                      alt="Gymnamic - O treino que vicia"
-                      className="w-full h-auto object-cover"
-                    />
+                    <a 
+                      href="https://www.instagram.com/p/DSur2k-AO6E/" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="block cursor-pointer hover:opacity-95 transition-opacity"
+                    >
+                      <img
+                        src="/images/hero-cover.jpg"
+                        alt="Gymnamic - O treino que vicia"
+                        className="w-full h-auto object-cover"
+                      />
+                    </a>
                   </motion.div>
                 )}
 
@@ -847,6 +854,11 @@ export default function Home() {
                         {currentQuestion.id === 'q10' && (
                           <p className="text-sm text-muted-foreground flex items-center gap-2">
                             🔒 Seus dados estão seguros. Sem spam, só conteúdo relevante.
+                          </p>
+                        )}
+                        {currentQuestion.id === 'q11' && (
+                          <p className="text-xs text-muted-foreground/80 leading-relaxed mt-3">
+                            🔒 <strong>Privacidade garantida:</strong> seu WhatsApp e e-mail serão usados apenas para comunicação e suporte do Gymnamic, em conformidade com a LGPD (Lei nº 13.709/2018). Você pode solicitar a exclusão dos dados a qualquer momento.
                           </p>
                         )}
                       </div>
