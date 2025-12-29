@@ -14,14 +14,14 @@ import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
 
 export default function Home() {
-  const [currentQuestionId, setCurrentQuestionId] = useState<QuestionId>('q1');
+  const [currentQuestionId, setCurrentQuestionId] = useState<QuestionId>('welcome');
   const [formData, setFormData] = useState<Partial<FormData>>({});
   const [currentAnswer, setCurrentAnswer] = useState<string>('');
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [showMicroCopy, setShowMicroCopy] = useState(false);
   const [microCopyData, setMicroCopyData] = useState<{ icon: string; text: string } | null>(null);
   const [showTransition, setShowTransition] = useState(false);
-  const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['q1']);
+  const [questionHistory, setQuestionHistory] = useState<QuestionId[]>(['welcome']);
   const [timeRemaining, setTimeRemaining] = useState(90);
   const [timerStarted, setTimerStarted] = useState(false);
   const [offerTimeRemaining, setOfferTimeRemaining] = useState(3 * 60); // 3 minutos
@@ -152,6 +152,7 @@ export default function Home() {
           setShowTransition(false);
           // Salvar resposta e avançar
           const fieldMap: Record<QuestionId, keyof FormData> = {
+            welcome: 'name',
             q1: 'name',
             q2: 'trainingFrequency',
             q3a: 'mainObstacle',
@@ -189,6 +190,7 @@ export default function Home() {
         // Sem micro-copy, avançar imediatamente
         setTimeout(async () => {
           const fieldMap: Record<QuestionId, keyof FormData> = {
+            welcome: 'name',
             q1: 'name',
             q2: 'trainingFrequency',
             q3a: 'mainObstacle',
@@ -225,8 +227,9 @@ export default function Home() {
     } else {
       // Sem micro-copies definidos, avançar imediatamente
       setTimeout(async () => {
-        const fieldMap: Record<QuestionId, keyof FormData> = {
-          q1: 'name',
+          const fieldMap: Record<QuestionId, keyof FormData> = {
+            welcome: 'name',
+            q1: 'name',
           q2: 'trainingFrequency',
           q3a: 'mainObstacle',
           q3b: 'satisfaction',
@@ -276,8 +279,9 @@ export default function Home() {
     const answer = currentQuestion.type === 'multiple' ? selectedOptions : currentAnswer;
     
     // Save answer
-    const fieldMap: Record<QuestionId, keyof FormData> = {
-      q1: 'name',
+        const fieldMap: Record<QuestionId, keyof FormData> = {
+          welcome: 'name',
+          q1: 'name',
       q2: 'trainingFrequency',
       q3a: 'mainObstacle',
       q3b: 'satisfaction',
@@ -355,6 +359,79 @@ export default function Home() {
     }
     return text;
   };
+
+  // Tela de Boas-Vindas (Welcome)
+  if (currentQuestionId === 'welcome') {
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#FF6B35]/10 via-background to-[#6B2D5C]/10" />
+          
+          <div className="container relative py-8 md:py-12 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              
+              {/* Desktop: Texto à esquerda / Mobile: Texto no topo */}
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                className="order-1 lg:order-1"
+              >
+                <div className="mb-6">
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                    Descubra por que seu treino{' '}
+                    <span className="bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] bg-clip-text text-transparent">
+                      não está te fazendo evoluir
+                    </span>
+                  </h1>
+                  <p className="text-lg md:text-xl text-muted-foreground mb-6">
+                    Se você chegou aqui, é porque sabe que seus treinos precisam evoluir. A maneira de obter resultados reais e rápidos é com o planejamento de treinos científicos! Quer apostar?
+                  </p>
+                </div>
+
+                {/* CTA Button */}
+                <Button
+                  size="lg"
+                  onClick={() => {
+                    setCurrentQuestionId('q1');
+                    setQuestionHistory((prev) => [...prev, 'q1']);
+                  }}
+                  className="w-full lg:w-auto text-lg h-14 px-8 bg-gradient-to-r from-[#FF6B35] to-[#FF8E53] hover:from-[#FF8E53] hover:to-[#FF6B35] text-white font-semibold shadow-lg"
+                >
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Começar diagnóstico
+                </Button>
+              </motion.div>
+
+              {/* Desktop: Imagem à direita / Mobile: Imagem abaixo */}
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="order-2 lg:order-2"
+              >
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                  <a 
+                    href="https://www.instagram.com/p/DSur2k-AO6E/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block cursor-pointer hover:opacity-95 transition-opacity"
+                  >
+                    <img
+                      src="/images/instagram-video-cover.jpg"
+                      alt="Entenda como o app funciona"
+                      className="w-full h-auto object-cover"
+                    />
+                  </a>
+                </div>
+              </motion.div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Página de depoimentos (testimonials)
   if (currentQuestionId === 'testimonials') {
@@ -794,28 +871,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Hero Image - Apenas na Q1 */}
-                {currentQuestionId === 'q1' && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-8 rounded-xl overflow-hidden"
-                  >
-                    <a 
-                      href="https://www.instagram.com/p/DSur2k-AO6E/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="block cursor-pointer hover:opacity-95 transition-opacity"
-                    >
-                      <img
-                        src="/images/hero-cover.jpg"
-                        alt="Gymnamic - O treino que vicia"
-                        className="w-full h-auto object-cover"
-                      />
-                    </a>
-                  </motion.div>
-                )}
+
 
                 {/* Question */}
                 <AnimatePresence mode="wait">

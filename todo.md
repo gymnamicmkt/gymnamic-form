@@ -171,3 +171,10 @@
 ## Ajustes de LGPD e Link na Imagem Hero
 - [x] Adicionar texto LGPD pequeno no rodapé da pergunta 11 (WhatsApp)
 - [x] Tornar imagem hero clicável redirecionando para https://www.instagram.com/p/DSur2k-AO6E/
+
+## Tela de Boas-Vindas e Nova Imagem do Instagram
+- [x] Copiar nova imagem do Instagram (IMG_0291.JPG) para /client/public/images/
+- [x] Criar tela de boas-vindas inicial (antes da Q1)
+- [x] Adicionar título, subtítulo, imagem e botão CTA na tela de boas-vindas
+- [x] Tornar imagem clicável redirecionando para https://www.instagram.com/p/DSur2k-AO6E/
+- [x] Remover imagem hero da Q1 (mover para tela de boas-vindas)

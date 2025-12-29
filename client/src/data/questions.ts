@@ -1,6 +1,13 @@
 import { Question, QuestionId } from '@/types/form';
 
 export const questions: Record<QuestionId, Question> = {
+  welcome: {
+    id: 'welcome',
+    text: '',
+    type: 'single',
+    nextQuestion: () => 'q1',
+  },
+  
   q1: {
     id: 'q1',
     text: 'Primeiro, qual seu nome e sobrenome?',

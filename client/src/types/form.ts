@@ -16,6 +16,7 @@ export interface FormData {
 }
 
 export type QuestionId = 
+  | 'welcome'
   | 'q1' 
   | 'q2' 
   | 'q3a' 
